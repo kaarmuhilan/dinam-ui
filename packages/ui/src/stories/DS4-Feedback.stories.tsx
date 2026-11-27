@@ -23,3 +23,5 @@ export function Feedback() {
   </div>;
 }
 function TextContent() { return <p>Overlay content</p>; }
+
+export const WarningColourNotes = () => <div style={{ display: 'grid', gap: 16 }}><p>Before: stock yellow-50 / yellow-800 and yellow-400 icon. After: admin-warning-surface (#FBF1E1), admin-warning-text (#8A5A12) and warning-dot (#D9A441). Banner layout remains unchanged.</p><Banner tone="warning" title="Review before saving">Changes apply to new bookings only.</Banner></div>;

@@ -61,7 +61,7 @@ export function Select({
         onClick={() => setSearch('')}
         id={id}
         aria-required={required || undefined}
-        className={`grid ${compact ? 'min-h-10 py-1.5 text-[13px]' : 'min-h-11 py-2 text-sm'} w-full cursor-default grid-cols-1 rounded-md bg-[rgb(var(--admin-elevated))] pl-3 pr-2 text-left font-normal text-[rgb(var(--admin-text))] shadow-sm outline outline-1 -outline-offset-1 outline-gray-300 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500 aria-[invalid=true]:outline-red-500 ${className}`}
+        className={`grid ${compact ? 'min-h-10 py-1.5 text-[13px]' : 'min-h-11 py-2 text-sm'} w-full cursor-default grid-cols-1 rounded-md bg-[rgb(var(--admin-elevated))] pl-3 pr-2 text-left font-normal text-[rgb(var(--admin-text))] shadow-sm outline outline-1 -outline-offset-1 outline-gray-300 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--brand-600,rgb(var(--admin-primary)))] disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500 aria-[invalid=true]:outline-red-500 ${className}`}
       >
         <span className="col-start-1 row-start-1 flex items-center gap-2 truncate pr-6">
           {selected?.icon && (
@@ -107,6 +107,7 @@ export function Select({
             ))}
         </select>
       )}
+      {/* The portal can be outside .admin-theme; admin aliases reference the same brand tokens. */}
       <ListboxOptions
         anchor={{ to: 'bottom start', gap: 4, padding: 8 }}
         modal={false}
@@ -137,7 +138,7 @@ export function Select({
             key={option.value}
             value={option.value}
             disabled={option.disabled}
-            className={`group relative ${compact ? 'min-h-8 py-1.5 max-sm:min-h-10' : 'min-h-11 py-2.5'} cursor-default select-none pl-8 pr-4 data-[disabled]:text-gray-400 data-[focus]:bg-indigo-600 data-[focus]:text-white data-[focus]:outline-none`}
+            className={`group relative ${compact ? 'min-h-8 py-1.5 max-sm:min-h-10' : 'min-h-11 py-2.5'} cursor-default select-none pl-8 pr-4 data-[disabled]:text-gray-400 data-[focus]:bg-[#F2F5F5] data-[selected]:text-[var(--brand-700,rgb(var(--admin-primary-hover)))] data-[selected]:font-semibold data-[focus]:outline-none`}
           >
             <span
               className={
@@ -155,7 +156,7 @@ export function Select({
                 </small>
               )}
             </span>
-            <span className="absolute inset-y-0 left-0 hidden items-center pl-1.5 text-[rgb(var(--admin-violet-text))] group-data-[selected]:flex group-data-[focus]:text-white">
+            <span className="absolute inset-y-0 left-0 hidden items-center pl-1.5 text-[var(--brand-600,rgb(var(--admin-primary)))] group-data-[selected]:flex">
               <Check
                 aria-hidden="true"
                 className={compact ? 'size-4' : 'size-5'}

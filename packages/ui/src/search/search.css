@@ -1,0 +1,10 @@
+.ui-search { width:var(--ui-search-width,300px); }
+.ui-search input { transition:border-color var(--dur-fast),box-shadow var(--dur-base); }
+.ui-search input::-webkit-search-cancel-button { -webkit-appearance:none; }
+.ui-search-clear { position:absolute;right:10px;top:8px;width:24px;height:24px;display:grid;place-items:center;border:0;border-radius:50%;background:#E2E8E8;color:var(--text-2); }
+.ui-search-clear:hover { background:var(--border); }
+.ui-search-clear:focus-visible { outline:0;box-shadow:var(--focus-ring); }
+.ui-search-spinner { position:absolute;right:14px;top:12px;width:16px;height:16px;border:2px solid var(--brand-100);border-top-color:var(--brand-600);border-radius:50%;animation:ui-search-spin .7s linear infinite; }
+@keyframes ui-search-spin { to { transform:rotate(360deg); } }
+@media(max-width:719px) { .ui-search { width:100%; } }
+@media(prefers-reduced-motion:reduce) { .ui-search input { transition:none; }.ui-search-spinner { animation:none; } }

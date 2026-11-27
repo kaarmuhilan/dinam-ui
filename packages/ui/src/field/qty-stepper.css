@@ -1,0 +1,5 @@
+.ui-qty button { width:34px;height:100%;display:grid;place-items:center;border:0;background:none;color:var(--text-2);cursor:pointer; }
+.ui-qty button:hover:not(:disabled) { background:var(--fill);color:var(--text); }
+.ui-qty button:disabled { opacity:.35;cursor:not-allowed; }
+.ui-qty button:focus-visible,.ui-qty input:focus-visible { box-shadow:inset var(--focus-ring);outline:0; }
+.ui-qty input { width:48px;height:100%;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:center;font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--text);background:none;outline:0; }

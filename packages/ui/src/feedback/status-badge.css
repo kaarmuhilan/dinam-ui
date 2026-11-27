@@ -1,0 +1,9 @@
+.ui-status-badge { display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(16,42,44,.08); }
+.ui-status-badge[data-dot=true]::before { content:"";width:6px;height:6px;border-radius:50%;background:currentColor; }
+.ui-status-neutral { background:var(--fill);color:var(--text-2); }
+.ui-status-brand { background:var(--brand-50);color:var(--brand-700); }
+.ui-status-info { background:var(--info-bg);color:var(--info-fg); }
+.ui-status-success { background:var(--success-bg);color:var(--success-fg); }
+.ui-status-warning { background:var(--warning-bg);color:var(--warning-fg); }
+.ui-status-danger { background:var(--danger-bg);color:var(--danger-fg); }
+.ui-status-special { background:var(--special-bg);color:var(--special-fg); }

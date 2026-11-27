@@ -1,0 +1,7 @@
+.ui-sticky-footer { padding:16px 24px;border-top:1px solid rgba(16,42,44,.08);background:rgba(251,252,252,.75); }
+.ui-sticky-footer[data-sticky=true] { position:sticky;bottom:0;backdrop-filter:blur(18px); }
+.ui-footer-status[data-status=saved] { color:var(--muted); }
+.ui-footer-status[data-status=dirty] { color:var(--warning-fg); }
+.ui-footer-status[data-status=errors],.ui-footer-status[data-status=failed] { color:var(--danger-fg); }
+.ui-footer-pair { display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:300px;margin-left:auto; }
+@media(max-width:719px) { .ui-sticky-footer { flex-wrap:wrap;padding:14px 18px; }.ui-footer-pair { min-width:0;width:100%; }.ui-footer-status { width:100%; } }

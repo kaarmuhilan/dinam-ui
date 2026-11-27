@@ -20,7 +20,7 @@ export function Banner({
   const { surface, icon, Icon } = {
     danger: { surface: 'bg-[rgb(var(--admin-danger-surface))] text-[rgb(var(--admin-danger-text))]', icon: 'text-red-400', Icon: AlertCircle },
     success: { surface: 'bg-[rgb(var(--admin-success-surface))] text-green-800', icon: 'text-green-400', Icon: CheckCircle2 },
-    warning: { surface: 'bg-yellow-50 text-yellow-800', icon: 'text-yellow-400', Icon: AlertTriangle },
+    warning: { surface: 'bg-[rgb(var(--admin-warning-surface))] text-[rgb(var(--admin-warning-text))]', icon: 'text-[var(--warning-dot)]', Icon: AlertTriangle },
     info: { surface: 'bg-[rgb(var(--admin-info-surface))] text-[rgb(var(--admin-info-text))]', icon: 'text-blue-400', Icon: Info },
   }[tone];
   const Content = Container === 'span' ? 'span' : 'div';
