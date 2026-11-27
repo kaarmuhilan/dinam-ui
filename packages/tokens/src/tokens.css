@@ -68,7 +68,7 @@
 [data-admin-theme='studio'],
 .admin-theme {
   color-scheme: light;
-  --admin-canvas: 246 248 248;
+  --admin-canvas: 238 243 243;
   --admin-surface: 255 255 255;
   --admin-elevated: 255 255 255;
   --admin-muted-surface: 247 249 249;
@@ -83,22 +83,22 @@
   --admin-action-hover: 6 61 64;
   --admin-focus: 11 92 96;
   --admin-gold: 169 135 81;
-  --admin-info-surface: 243 249 249;
-  --admin-info-border: 207 229 228;
-  --admin-info-text: 11 79 82;
+  --admin-info-surface: 232 241 251;
+  --admin-info-border: 201 220 243;
+  --admin-info-text: 29 95 168;
   --admin-success-surface: 227 244 234;
   --admin-success-border: 185 222 200;
   --admin-success-text: 30 107 69;
   --admin-success-action: 30 142 90;
-  --admin-warning-surface: 253 246 226;
-  --admin-warning-border: 231 203 139;
+  --admin-warning-surface: 251 241 225;
+  --admin-warning-border: 240 221 184;
   --admin-warning-text: 138 90 18;
-  --admin-danger-surface: 253 236 234;
-  --admin-danger-border: 241 199 195;
+  --admin-danger-surface: 254 243 242;
+  --admin-danger-border: 243 199 194;
   --admin-danger-text: 180 35 24;
-  --admin-violet-surface: 244 236 248;
+  --admin-violet-surface: 241 237 251;
   --admin-violet-border: 217 198 229;
-  --admin-violet-text: 107 60 134;
+  --admin-violet-text: 91 63 168;
   --admin-violet-muted: 232 218 240;
   --admin-nav: 16 42 44;
   --admin-nav-deep: 16 42 44;

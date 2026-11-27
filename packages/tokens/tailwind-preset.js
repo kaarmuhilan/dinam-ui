@@ -1,4 +1,7 @@
 import tokens from './tokens.json' with { type: 'json' };
+import { resolvePalette, resolveToken } from './scripts/build.mjs';
+
+const palette = resolvePalette(tokens.palette);
 
 const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 const scale = (prefix, keys) => Object.fromEntries(keys.map((key) => [key, v(`${prefix}-${key}`)]));
@@ -7,7 +10,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: tokens.tailwind.brand,
+        brand: Object.fromEntries(Object.entries(tokens.tailwind.brand).map(([key, value]) => [key, resolveToken(value, palette)])),
         ink: scale('ink', ["50","100","200","300","400","500","600","700","800","900","950"]),
         gold: scale('gold', ["50","100","200","300","400","500","600","700","800","900"]),
         accent: scale('accent', ["400","500","600"]),
