@@ -1,0 +1,43 @@
+.catalog-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 32px);
+  padding: 12px 16px;
+  border-radius: 14px;
+  box-shadow: 0 12px 36px #102a2c33;
+  background: #142f30;
+  color: white;
+  font-size: 13px;
+}
+
+.catalog-toast > span {
+  overflow-wrap: anywhere;
+}
+
+.catalog-toast button {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.catalog-toast > svg {
+  flex: none;
+}
+
+.catalog-toast button:first-of-type {
+  color: #8fe0d8;
+}
+
+@media (max-width: 719px) {
+  .catalog-toast {
+    bottom: 100px;
+    width: calc(100vw - 28px);
+  }
+
+}
