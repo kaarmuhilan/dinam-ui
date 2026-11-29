@@ -11,6 +11,6 @@ Object.assign(globalThis, {
   cancelAnimationFrame: dom.window.cancelAnimationFrame.bind(dom.window),
   ResizeObserver: class { observe() {} unobserve() {} disconnect() {} },
 });
-Object.defineProperty(dom.window, 'matchMedia', { value: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) });
+Object.defineProperty(dom.window, 'matchMedia', { configurable: true, value: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) });
 Object.defineProperty(dom.window.HTMLElement.prototype, 'scrollIntoView', { value() {} });
 export { dom };

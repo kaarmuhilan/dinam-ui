@@ -41,3 +41,5 @@ export { DurationInput } from './field/DurationInput';
 export { Skeleton, SkeletonRows } from './feedback/Skeleton';
 export { DatePicker, type DatePickerProps } from './date/DatePicker';
 export { DateTimePicker, type DateTimeValue } from './date/DateTimePicker';
+export { DataTable, type DataTableProps, type TableColumn, type TableSort } from './table/DataTable';
+export { useMobilePicker as useCompactViewport } from './lib/useMobilePicker';
