@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes } from 'react';
 type ButtonVariant = 'primary' | 'secondary' | 'quiet' | 'danger';
 
 const buttonVariants: Record<ButtonVariant, string> = {
-  primary: 'border-admin-primary bg-admin-primary text-white hover:border-admin-primary-hover hover:bg-admin-primary-hover',
+  primary: 'border-[#0A5458] bg-[linear-gradient(180deg,var(--brand-400,#2A8A8E),var(--brand-600,#0B5C60)_55%,#08494C)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.4),0_4px_12px_-4px_rgba(11,92,96,.55)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,.45),0_10px_22px_-8px_rgba(11,92,96,.7)] active:bg-[linear-gradient(180deg,var(--brand-600,#0B5C60),var(--brand-700,#08494C))]',
   secondary: 'border-admin-border-strong bg-admin-surface text-admin-secondary hover:border-admin-primary/40 hover:bg-admin-muted hover:text-admin-text',
   quiet: 'border-transparent bg-transparent text-admin-secondary hover:bg-admin-muted hover:text-admin-text',
   danger: 'border-[rgb(var(--admin-danger-text))] bg-[rgb(var(--admin-danger-text))] text-white hover:brightness-90',
