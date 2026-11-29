@@ -1,0 +1,51 @@
+.ui-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 38px;
+  padding: 0 10px;
+  color: inherit;
+  border-radius: 12px;
+  text-decoration: none;
+}
+.ui-nav-item[aria-current='page'] {
+  background: linear-gradient(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.08));
+  box-shadow: inset 3px 0 #7fd3cc;
+}
+.ui-nav-item[aria-current='page'] svg {
+  color: #7fd3cc;
+}
+.ui-nav-item[data-variant='settings'][aria-current='page'] {
+  background: #e3f0f0;
+  box-shadow: inset 3px 0 var(--brand-600);
+}
+.ui-nav-item[data-variant='mobile'] {
+  flex-direction: column;
+  height: auto;
+  gap: 2px;
+  font-size: 11px;
+}
+.ui-nav-item:hover .ui-nav-tip,
+.ui-nav-item:focus-visible .ui-nav-tip {
+  opacity: 1;
+}
+.ui-nav-item .ui-nav-count {
+  margin-inline-start: auto;
+  border-radius: 999px;
+  padding: 1px 6px;
+  background: #ffffff26;
+}
+.ui-nav-item .ui-nav-count[data-hot='true'],
+.ui-nav-item .ui-nav-dot {
+  background: #d4453a;
+  color: white;
+}
+.ui-nav-item .ui-nav-dot {
+  position: absolute;
+  right: 6px;
+  top: 4px;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+}

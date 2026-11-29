@@ -1,0 +1,198 @@
+.ui-stepper ol {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ui-stepper li {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.ui-stepper li > button,
+.ui-stepper li > div:first-child {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  text-align: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.ui-stepper li > button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.ui-stepper li > button:focus-visible {
+  outline: 2px solid var(--brand-600);
+  border-radius: 8px;
+}
+.ui-step-point {
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+  font: 500 13px var(--font-mono);
+}
+.ui-stepper li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 100%;
+  top: 15px;
+  height: 2px;
+  background: linear-gradient(to right, var(--brand-600) 50%, var(--line) 50%);
+  background-size: 200% 100%;
+  background-position: 100%;
+  transition: background-position 450ms var(--ease);
+}
+.ui-stepper li[data-state='done']::before {
+  background-position: 0;
+}
+.ui-stepper [data-state='done'] .ui-step-point {
+  background: linear-gradient(var(--brand-400), var(--brand-600));
+  border-color: var(--brand-600);
+  color: white;
+}
+.ui-stepper [data-state='current'] .ui-step-point {
+  border: 2px solid var(--brand-600);
+  box-shadow: 0 0 0 5px var(--brand-100);
+  color: var(--brand-700);
+}
+.ui-stepper [data-state='error'] .ui-step-point {
+  border: 2px solid var(--danger-fg);
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+  box-shadow: 0 0 0 5px rgba(180, 35, 24, 0.12);
+}
+.ui-step-copy strong,
+.ui-step-copy small {
+  display: block;
+}
+.ui-step-copy strong {
+  font-size: 13px;
+}
+.ui-stepper[data-variant='wizard'] .ui-step-copy strong {
+  font-weight: 500;
+  color: var(--muted);
+}
+.ui-stepper[data-variant='wizard'] [data-state='current'] .ui-step-copy strong {
+  font-weight: 600;
+  color: var(--brand-700);
+}
+.ui-stepper[data-variant='wizard'] [data-state='done'] .ui-step-copy strong {
+  color: var(--text);
+}
+.ui-step-copy small,
+.ui-step-compact small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.ui-stepper[data-variant='checklist'] ol {
+  flex-direction: column;
+  gap: 16px;
+}
+.ui-stepper[data-variant='checklist'] li > div:first-child {
+  flex-direction: row;
+  text-align: start;
+}
+.ui-stepper[data-variant='checklist'] li:not(:last-child)::before {
+  left: 15px;
+  top: 16px;
+  width: 2px;
+  height: 100%;
+  background: var(--line);
+}
+.ui-step-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-inline-start: 40px;
+  font-size: 13px;
+  color: var(--brand-700);
+}
+.ui-stepper[data-variant='tracker'] .ui-step-point {
+  width: 24px;
+  height: 24px;
+}
+.ui-stepper[data-variant='tracker'] li:not(:last-child)::before {
+  height: 3px;
+  top: 11px;
+}
+.ui-stepper[data-variant='tracker'] [data-state='current'] .ui-step-point {
+  animation: ui-step-pulse 1.6s infinite;
+}
+.ui-stepper[data-tone='waiting'] [data-state='current'] .ui-step-point {
+  color: var(--warning-fg);
+  border-color: currentColor;
+  background: var(--warning-bg);
+}
+.ui-stepper[data-tone='delayed'] [data-state='current'] .ui-step-point {
+  color: var(--danger-fg);
+  border-color: currentColor;
+  background: var(--danger-bg);
+}
+.ui-step-compact {
+  font: 600 12px var(--font-mono);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+}
+.ui-step-segments {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+.ui-step-segments i {
+  height: 6px;
+  border-radius: 999px;
+  flex: 1;
+  background: var(--line);
+}
+.ui-step-segments i[data-state='done'] {
+  background: var(--brand-600);
+}
+.ui-step-segments i[data-state='current'] {
+  background: linear-gradient(to right, var(--brand-600) 50%, var(--line) 50%);
+}
+.ui-step-compact[data-style='dots'] i {
+  flex: none;
+  width: 6px;
+}
+.ui-step-compact[data-style='text'] {
+  text-transform: uppercase;
+}
+.ui-stepper[data-variant='wizard'] .ui-step-compact {
+  display: none;
+}
+@keyframes ui-step-pulse {
+  50% {
+    box-shadow: 0 0 0 4px var(--brand-100);
+  }
+}
+@media (max-width: 719px) {
+  .ui-stepper[data-variant='wizard'] ol {
+    display: none;
+  }
+  .ui-stepper[data-variant='wizard'] .ui-step-compact {
+    display: flex;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-stepper li::before,
+  .ui-stepper .ui-step-point {
+    animation: none !important;
+    transition: none !important;
+  }
+}

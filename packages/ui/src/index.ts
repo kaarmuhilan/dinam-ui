@@ -48,3 +48,6 @@ export { Avatar, AvatarStack, PersonChip, type Person } from './people/Avatar';
 export { PeoplePicker } from './people/PeoplePicker';
 export { RadioMenu } from './overlay/RadioMenu';
 export { SearchCombobox } from './search/SearchCombobox';
+export { Stepper, type Step, type StepperProps } from './stepper/Stepper';
+export { NavItem } from './navigation/NavItem';
+export { FileUpload, ImageUpload, Attach, type UploadedFile, type Upload, type FileUploadProps } from './upload/FileUpload';
