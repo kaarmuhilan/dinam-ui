@@ -18,17 +18,17 @@ export function Banner({
   onDismiss?: () => void;
 }) {
   const { surface, icon, Icon } = {
-    danger: { surface: 'bg-[rgb(var(--admin-danger-surface))] text-[rgb(var(--admin-danger-text))]', icon: 'text-red-400', Icon: AlertCircle },
-    success: { surface: 'bg-[rgb(var(--admin-success-surface))] text-green-800', icon: 'text-green-400', Icon: CheckCircle2 },
-    warning: { surface: 'bg-[rgb(var(--admin-warning-surface))] text-[rgb(var(--admin-warning-text))]', icon: 'text-[var(--warning-dot)]', Icon: AlertTriangle },
-    info: { surface: 'bg-[rgb(var(--admin-info-surface))] text-[rgb(var(--admin-info-text))]', icon: 'text-blue-400', Icon: Info },
+    danger: { surface: 'border-[rgb(var(--admin-danger-border))] bg-[rgb(var(--admin-danger-surface))] text-[rgb(var(--admin-danger-text))]', icon: 'text-[rgb(var(--admin-danger-text))]', Icon: AlertCircle },
+    success: { surface: 'border-[rgb(var(--admin-success-border))] bg-[rgb(var(--admin-success-surface))] text-[rgb(var(--admin-success-text))]', icon: 'text-[rgb(var(--admin-success-action))]', Icon: CheckCircle2 },
+    warning: { surface: 'border-[rgb(var(--admin-warning-border))] bg-[rgb(var(--admin-warning-surface))] text-[rgb(var(--admin-warning-text))]', icon: 'text-[var(--warning-dot)]', Icon: AlertTriangle },
+    info: { surface: 'border-[rgb(var(--admin-info-border))] bg-[rgb(var(--admin-info-surface))] text-[rgb(var(--admin-info-text))]', icon: 'text-[rgb(var(--admin-info-text))]', Icon: Info },
   }[tone];
   const Content = Container === 'span' ? 'span' : 'div';
   return (
     <Container
       role={tone === 'danger' || tone === 'warning' ? 'alert' : 'status'}
       {...props}
-      className={`flex items-start gap-3 rounded-md p-4 text-sm leading-6 ${surface} ${className}`}
+      className={`flex items-start gap-3 rounded-[14px] border p-4 text-sm leading-6 ${surface} ${className}`}
     >
       <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${icon}`} aria-hidden="true" />
       <Content className="block min-w-0 flex-1 [overflow-wrap:anywhere]">

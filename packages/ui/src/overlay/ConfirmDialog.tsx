@@ -133,7 +133,7 @@ export function ConfirmDialogProvider({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={() => close(true)}
-                className={`rounded-lg px-4 py-2.5 text-sm font-medium text-white transition focus:outline-none focus:ring-2 focus:ring-offset-2 ${isDanger ? 'bg-red-600 hover:bg-red-700 focus:ring-[rgb(var(--admin-danger-text))]' : 'bg-[rgb(var(--admin-primary-hover))] hover:bg-[rgb(var(--admin-action-hover))] focus:ring-[rgb(var(--admin-focus))]'}`}
+                className={`rounded-lg px-4 py-2.5 text-sm font-medium text-white transition focus:outline-none focus:ring-2 focus:ring-offset-2 ${isDanger ? 'bg-[rgb(var(--admin-danger-text))] hover:brightness-90 focus:ring-[rgb(var(--admin-danger-text))]' : 'bg-[rgb(var(--admin-primary-hover))] hover:bg-[rgb(var(--admin-action-hover))] focus:ring-[rgb(var(--admin-focus))]'}`}
               >
                 {options.confirmLabel || 'Confirm'}
               </button>

@@ -6,7 +6,7 @@ const buttonVariants: Record<ButtonVariant, string> = {
   primary: 'border-admin-primary bg-admin-primary text-white hover:border-admin-primary-hover hover:bg-admin-primary-hover',
   secondary: 'border-admin-border-strong bg-admin-surface text-admin-secondary hover:border-admin-primary/40 hover:bg-admin-muted hover:text-admin-text',
   quiet: 'border-transparent bg-transparent text-admin-secondary hover:bg-admin-muted hover:text-admin-text',
-  danger: 'border-red-700 bg-red-700 text-white hover:bg-red-800',
+  danger: 'border-[rgb(var(--admin-danger-text))] bg-[rgb(var(--admin-danger-text))] text-white hover:brightness-90',
 };
 
 export function Button({
