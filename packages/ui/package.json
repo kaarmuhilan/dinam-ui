@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./dates": "./src/lib/dates.ts",
     "./phone": "./src/lib/phone.ts",
     "./form-controls.css": "./src/field/form-controls.css"
   },
