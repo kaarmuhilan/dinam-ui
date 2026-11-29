@@ -135,6 +135,8 @@
   --fill: #EEF1F1;
   --page: #EEF3F3;
   --surface: #FFFFFF;
+  --field-valid-border: #7FB89A;
+  --field-hover-border: #A9B4B3;
   --success-fg: #1E6B45;
   --success-bg: #E3F4EA;
   --info-fg: #1D5FA8;

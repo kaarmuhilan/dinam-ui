@@ -27,6 +27,8 @@ type SelectProps = AriaAttributes & {
   required?: boolean;
   className?: string;
   compact?: boolean;
+  searchable?: boolean;
+  triggerLabel?: ReactNode;
   placeholder?: string;
   'data-wizard-autofocus'?: boolean;
 };
@@ -41,6 +43,8 @@ export function Select({
   disabled = false,
   required = false,
   compact = false,
+  searchable = options.length >= 10,
+  triggerLabel,
   className = '',
   placeholder = 'Select an option',
   ...buttonProps
@@ -67,8 +71,8 @@ export function Select({
           {selected?.icon && (
             <span style={{ color: selected.tint }}>{selected.icon}</span>
           )}
-          {selected?.label ?? placeholder}
-          {selected?.meta && (
+          {triggerLabel ?? selected?.label ?? placeholder}
+          {!triggerLabel && selected?.meta && (
             <small className="ml-auto text-xs text-[rgb(var(--admin-text-muted))]">
               {selected.meta}
             </small>
@@ -112,9 +116,9 @@ export function Select({
         anchor={{ to: 'bottom start', gap: 4, padding: 8 }}
         modal={false}
         transition
-        className={`z-[100] ${compact ? '[--anchor-max-height:12rem] text-[13px]' : 'text-sm'} max-h-60 w-[var(--button-width)] overflow-auto overscroll-contain rounded-md bg-[rgb(var(--admin-elevated))] py-1 text-[rgb(var(--admin-text))] shadow-lg outline outline-1 outline-black/5 [color-scheme:light] focus:outline-none data-[closed]:data-[leave]:opacity-0 data-[leave]:transition data-[leave]:duration-100 data-[leave]:ease-in`}
+        className={`z-[100] ${triggerLabel ? 'min-w-56' : ''} ${compact ? '[--anchor-max-height:12rem] text-[13px]' : 'text-sm'} max-h-60 w-[var(--button-width)] overflow-auto overscroll-contain rounded-md bg-[rgb(var(--admin-elevated))] py-1 text-[rgb(var(--admin-text))] shadow-lg outline outline-1 outline-black/5 [color-scheme:light] focus:outline-none data-[closed]:data-[leave]:opacity-0 data-[leave]:transition data-[leave]:duration-100 data-[leave]:ease-in`}
       >
-        {options.length >= 10 && (
+        {searchable && (
           <div className="sticky top-0 z-10 bg-[rgb(var(--admin-elevated))] p-2">
             <input
               aria-label="Search options"

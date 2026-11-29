@@ -1,0 +1,197 @@
+.ui-number-box {
+  display: flex;
+  align-items: center;
+  height: var(--control-h);
+  border: 1px solid var(--border);
+  border-radius: var(--r-field);
+  background: rgba(255, 255, 255, 0.95);
+  overflow: hidden;
+  margin-top: 6px;
+}
+.ui-number-box:focus-within {
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 3px var(--brand-100);
+}
+.ui-number-box[data-invalid='true'] {
+  border-color: var(--danger-fg);
+}
+.ui-number-box[data-readonly='true'] {
+  background: transparent;
+  border-style: dashed;
+}
+.ui-number-box:has(:disabled) {
+  background: var(--fill);
+}
+.ui-number-box.ui-number-lg {
+  height: 52px;
+  border-radius: 14px;
+}
+.ui-number-box > input.ui-number-input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 0 12px;
+  color: var(--text);
+  font:
+    400 14.5px var(--font-mono),
+    monospace;
+  box-shadow: none;
+}
+.ui-number-box.ui-number-lg > input.ui-number-input {
+  font-size: 22px;
+  font-weight: 500;
+}
+.ui-number-prefix {
+  padding-left: 14px;
+  color: var(--muted);
+}
+.ui-number-box:focus-within .ui-number-prefix {
+  color: var(--brand-600);
+}
+.ui-number-box button {
+  padding: 0 10px;
+  height: 100%;
+  color: var(--brand-700);
+}
+.ui-number-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.ui-number-chips button {
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: white;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.ui-number-chips button[aria-pressed='true'] {
+  border-color: var(--brand-600);
+  background: var(--brand-50);
+}
+.ui-number-chips button:disabled {
+  opacity: 0.5;
+}
+.ui-number-box ~ span,
+.ui-number-words {
+  font-size: 12.5px;
+}
+.ui-number-words {
+  font-style: italic;
+  color: var(--text-2);
+}
+
+.ui-number-box .ui-phone-country {
+  width: auto;
+  flex: none;
+  border-radius: 0;
+}
+.ui-phone-switch .ui-switch {
+  width: 36px;
+  height: 20px;
+}
+.ui-phone-switch .ui-switch::after {
+  width: 16px;
+  height: 16px;
+}
+.ui-number-chips button:focus-visible,
+.ui-number-box button:focus-visible {
+  outline: 2px solid var(--brand-600);
+  outline-offset: -2px;
+}
+
+.ui-duration-step {
+  display: flex;
+  align-items: stretch;
+  height: var(--control-h);
+  border: 1px solid var(--border);
+  border-radius: var(--r-field);
+  background: white;
+  overflow: hidden;
+}
+.ui-duration-step button {
+  width: 40px;
+  background: rgba(16, 42, 44, 0.03);
+  color: var(--text-2);
+}
+.ui-duration-step button:disabled {
+  opacity: 0.35;
+}
+.ui-duration-step output {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  border-inline: 1px solid var(--line);
+  font: 500 14.5px var(--font-mono);
+}
+.ui-duration-range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 10px;
+  margin-top: 10px;
+}
+.ui-duration-range > span {
+  height: var(--control-h);
+  align-content: center;
+  color: var(--muted);
+}
+.ui-phone-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  display: grid;
+  align-items: end;
+  background: rgba(16, 42, 44, 0.4);
+}
+.ui-phone-panel {
+  display: grid;
+  gap: 6px;
+  max-height: 85dvh;
+  overflow: auto;
+  background: var(--surface);
+  border-radius: 20px 20px 0 0;
+  padding: 20px 20px max(20px, env(safe-area-inset-bottom));
+}
+.ui-phone-panel input,
+.ui-phone-panel button {
+  padding: 8px 12px;
+  min-height: 40px;
+  text-align: left;
+  border-radius: var(--r-field);
+}
+.ui-phone-panel input,
+.ui-phone-panel button[aria-pressed='true'] {
+  background: var(--fill);
+}
+.ui-phone-match {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--info-fg);
+  background: var(--info-bg);
+}
+
+.ui-number-box:focus-within > input.ui-number-input:focus {
+  outline: 0;
+  box-shadow: none;
+}
+
+.admin-theme .ui-number-box > .ui-number-input { font-family:var(--font-mono); }
+.ui-number-prefix { font:400 14.5px var(--font-mono); }
+.ui-number-lg .ui-number-prefix { padding-left:16px; font-size:20px; }
+.ui-number-box:hover:not(:focus-within,[data-invalid=true],[data-readonly=true]) { border-color:var(--field-hover-border); }
+.ui-number-box[data-valid=true]:not(:focus-within) { border-color:var(--field-valid-border); }
+.ui-phone-valid { flex:none; margin-right:12px; color:var(--success-fg); }
