@@ -43,3 +43,8 @@ export { DatePicker, type DatePickerProps } from './date/DatePicker';
 export { DateTimePicker, type DateTimeValue } from './date/DateTimePicker';
 export { DataTable, type DataTableProps, type TableColumn, type TableSort } from './table/DataTable';
 export { useMobilePicker as useCompactViewport } from './lib/useMobilePicker';
+export { avatarInitials, avatarStyle } from './lib/tint';
+export { Avatar, AvatarStack, PersonChip, type Person } from './people/Avatar';
+export { PeoplePicker } from './people/PeoplePicker';
+export { RadioMenu } from './overlay/RadioMenu';
+export { SearchCombobox } from './search/SearchCombobox';

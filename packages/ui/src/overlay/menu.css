@@ -9,3 +9,5 @@
 .ui-menu-item[data-disabled] { opacity:.5;cursor:not-allowed; }
 .ui-menu-shortcut { margin-left:auto;font-family:var(--font-mono);font-size:10.5px;color:var(--placeholder);border:1px solid rgba(16,42,44,.1);border-radius:5px;padding:0 4px; }
 .ui-menu-separator { height:1px;background:rgba(16,42,44,.07);margin:4px 6px; }
+.ui-radio-title { display:block;padding:6px 10px;font-size:13px }
+.ui-radio-description { display:block;color:var(--muted);font-weight:400 }

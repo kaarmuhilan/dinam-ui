@@ -8,3 +8,9 @@
 @keyframes ui-search-spin { to { transform:rotate(360deg); } }
 @media(max-width:719px) { .ui-search { width:100%; } }
 @media(prefers-reduced-motion:reduce) { .ui-search input { transition:none; }.ui-search-spinner { animation:none; } }
+.ui-combobox { position:relative;max-width:100% }
+.ui-combobox-panel { position:absolute;top:calc(100% + 6px);left:0;min-width:100%;max-height:45vh;overflow:auto;z-index:20;background:var(--surface);box-shadow:var(--shadow-3);border-radius:var(--r-popup);padding:6px }
+.ui-combobox-panel [role=option],.ui-combobox-panel p { padding:8px 10px;font-size:13px;border-radius:8px }
+.ui-combobox-panel [role=option] { cursor:pointer }
+.ui-combobox-panel [aria-selected=true] { background:var(--brand-50) }
+.ui-combobox-panel small { display:block;color:var(--muted) }
