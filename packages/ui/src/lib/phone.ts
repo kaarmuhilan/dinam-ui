@@ -34,3 +34,9 @@ export function normalizePhone(input: string, country: PhoneCountry = COUNTRIES[
   if (digits.length !== country.length || (country.code === 'IN' && !/^[6-9]/.test(digits))) return '';
   return '+' + country.dial + digits;
 }
+
+export function formatIndianPhone(input: string) {
+  if (!normalizePhone(input)) return input;
+  const digits = nationalDigits(input);
+  return digits.slice(0, 5) + ' ' + digits.slice(5);
+}
