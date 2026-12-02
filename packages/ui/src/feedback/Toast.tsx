@@ -13,6 +13,7 @@ import './toast.css';
 
 type ToastInput = {
   message: string;
+  action?: ReactNode;
   error?: boolean;
   undo?: () => Promise<void> | void;
   expiresAt?: string;
@@ -82,6 +83,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           >
             {toast.error ? <AlertCircle size={18} /> : <Check size={18} />}
             <span>{toast.message}</span>
+            {toast.action}
             {toast.undo && (
               <button onClick={() => void undo()} disabled={busy}>
                 {busy ? 'Undoing…' : 'Undo'}
