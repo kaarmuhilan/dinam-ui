@@ -8,6 +8,7 @@ export function Drawer({
   onClose,
   children,
   footer,
+  className = '',
 }: {
   open: boolean;
   title: ReactNode;
@@ -15,6 +16,7 @@ export function Drawer({
   onClose: () => void;
   children: ReactNode;
   footer?: ReactNode;
+  className?: string;
 }) {
   const titleId = useId();
   const descriptionId = useId();
@@ -35,8 +37,11 @@ export function Drawer({
     window.setTimeout(() => closeRef.current?.focus(), 0);
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      const dialogs = document.querySelectorAll('[aria-modal="true"]');
+      if (dialogs[dialogs.length - 1] !== panelRef.current) return;
       if (event.key === 'Escape') {
         event.preventDefault();
+        event.stopPropagation();
         onCloseRef.current();
         return;
       }
@@ -74,7 +79,7 @@ export function Drawer({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
-        className="absolute inset-y-0 right-0 flex w-full max-w-xl flex-col border-l border-admin-border bg-admin-surface shadow-2xl"
+        className={`absolute inset-y-0 right-0 flex w-full max-w-xl flex-col border-l border-admin-border bg-admin-surface shadow-2xl ${className}`}
       >
         <header className="flex items-start gap-4 border-b border-admin-border px-5 py-4 sm:px-6">
           <div className="min-w-0 flex-1">
