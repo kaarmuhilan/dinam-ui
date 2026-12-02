@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 import { useState } from 'react';
-import { Calendar, Home, Inbox, Settings, Plus, Menu } from 'lucide-react';
+import { FileText, Calendar, Home, Inbox, Settings, Plus, Menu } from 'lucide-react';
 import { Menu as Popup, MenuItem, NavItem } from '../index';
 export default { title: 'DS8 Navigation' };
 function Items({
@@ -106,3 +106,10 @@ export function StudioAndAccountMenus() {
     </div>
   );
 }
+
+function SoonItem({ rail = false, settings = false }: { rail?: boolean; settings?: boolean }) {
+  return <nav aria-label="Coming soon navigation" style={{ width: rail ? 72 : 264, padding: 8, background: settings ? 'white' : '#14201f', borderRadius: 12 }}><NavItem soon href="/quotations" label="Quotations" variant={settings ? 'settings' : 'sidebar'} rail={rail} icon={<FileText size={19} aria-hidden="true" />} /></nav>;
+}
+export const ComingSoonSidebar = () => <SoonItem />;
+export const ComingSoonRail = () => <SoonItem rail />;
+export const ComingSoonSettings = () => <SoonItem settings />;
