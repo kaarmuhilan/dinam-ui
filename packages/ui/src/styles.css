@@ -1,0 +1,20 @@
+@import './choice/choice.css';
+@import './date/picker.css';
+@import './feedback/skeleton.css';
+@import './feedback/status-badge.css';
+@import './feedback/toast.css';
+@import './field/form-controls.css';
+@import './field/numeric-fields.css';
+@import './field/qty-stepper.css';
+@import './layout/sticky-footer.css';
+@import './navigation/navigation.css';
+@import './overlay/menu.css';
+@import './overlay/tooltip.css';
+@import './people/people.css';
+@import './search/search.css';
+@import './stepper/stepper.css';
+@import './table/table.css';
+@import './upload/upload.css';
+
+@tailwind components;
+@tailwind utilities;

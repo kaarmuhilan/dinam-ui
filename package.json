@@ -1,0 +1,24 @@
+{
+  "name": "dinam-ui",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run check -w @dinam/tokens && npm run typecheck -w @dinam/ui",
+    "test": "npm test -w @dinam/ui",
+    "lint": "npm run lint -w @dinam/ui",
+    "ladle": "npm run ladle -w @dinam/ui",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "npm run build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.0"
+  }
+}
