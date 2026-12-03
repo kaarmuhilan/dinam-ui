@@ -1,32 +1,46 @@
 {
-  "name": "@studio/ui",
-  "version": "0.0.0",
-  "private": true,
+  "name": "@dinam/ui",
+  "version": "0.1.0",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
-    "./dates": "./src/lib/dates.ts",
-    "./phone": "./src/lib/phone.ts",
-    "./form-controls.css": "./src/field/form-controls.css"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./dates": {
+      "types": "./dist/dates.d.ts",
+      "import": "./dist/dates.js"
+    },
+    "./phone": {
+      "types": "./dist/phone.d.ts",
+      "import": "./dist/phone.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./form-controls.css": "./dist/styles.css"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "node --import tsx --loader ./tests/css-loader.mjs --test tests/*.test.tsx",
     "lint": "eslint .",
     "ladle": "ladle serve",
-    "ladle:build": "ladle build"
+    "ladle:build": "ladle build",
+    "build": "tsup && npm run build:css",
+    "build:css": "tailwindcss -c tailwind.build.config.js -i src/styles.css -o dist/styles.css --minify",
+    "prepack": "npm run build"
   },
   "peerDependencies": {
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "@headlessui/react": "^2.2.10",
-    "lucide-react": "^0.344.0"
+    "react": "^18.3.1 || ^19.0.0",
+    "react-dom": "^18.3.1 || ^19.0.0",
+    "@headlessui/react": "^2.2.0",
+    "lucide-react": ">=0.344.0 <2"
   },
   "dependencies": {
-    "@studio/tokens": "*"
+    "@dinam/tokens": "^0.1.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.9.1",
+    "@headlessui/react": "^2.2.10",
+    "@ladle/react": "^5.1.1",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^26.2.0",
     "@types/react": "^18.3.5",
@@ -37,11 +51,32 @@
     "eslint-plugin-react-refresh": "^0.4.11",
     "globals": "^15.9.0",
     "jsdom": "^26.1.0",
+    "lucide-react": "^0.344.0",
     "postcss": "^8.4.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "tailwindcss": "^3.4.1",
+    "tsup": "^8.3.0",
     "tsx": "^4.23.1",
     "typescript": "^5.5.3",
-    "typescript-eslint": "^8.3.0",
-    "@ladle/react": "^5.1.1"
-  }
+    "typescript-eslint": "^8.3.0"
+  },
+  "description": "React admin UI components for Dinam apps",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "publishConfig": {
+    "registry": "https://gitlab.com/api/v4/projects/89822872/packages/npm/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.com/muhil_kpk/dinam-ui.git",
+    "directory": "packages/ui"
+  },
+  "license": "UNLICENSED"
 }

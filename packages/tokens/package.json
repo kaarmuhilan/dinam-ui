@@ -1,7 +1,6 @@
 {
-  "name": "@studio/tokens",
-  "version": "0.0.0",
-  "private": true,
+  "name": "@dinam/tokens",
+  "version": "0.1.0",
   "type": "module",
   "exports": {
     "./tokens.css": "./src/tokens.css",
@@ -11,5 +10,25 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check"
-  }
+  },
+  "description": "Design tokens (CSS variables, Tailwind preset) for Dinam apps",
+  "files": [
+    "src",
+    "scripts",
+    "tailwind-preset.js",
+    "tokens.json",
+    "README.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "publishConfig": {
+    "registry": "https://gitlab.com/api/v4/projects/89822872/packages/npm/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.com/muhil_kpk/dinam-ui.git",
+    "directory": "packages/tokens"
+  },
+  "license": "UNLICENSED"
 }
