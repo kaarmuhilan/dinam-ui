@@ -15,7 +15,7 @@ export { TextInput } from './field/TextInput';
 export { NativeSelect } from './field/NativeSelect';
 export { Textarea } from './field/Textarea';
 export { Select, type SelectOption } from './select/Select';
-export { ToastProvider, useToast } from './feedback/Toast';
+export { ToastProvider, useToast, type ToastInput, type ToastTone } from './feedback/Toast';
 export { ConfirmDialogProvider } from './overlay/ConfirmDialog';
 export { useConfirmDialog, ConfirmDialogContext, type ConfirmDialogOptions, type ConfirmDialogRequest } from './overlay/useConfirmDialog';
 export { Tabs, type Tab } from './layout/Tabs';
