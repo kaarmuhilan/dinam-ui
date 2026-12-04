@@ -447,3 +447,49 @@
   padding: 6px;
   font-size: 13px;
 }
+
+/* Isolation: app pages often style every `button`/`input` inside their container
+   (borders, pill shapes, min-heights). The picker resets its own controls so it
+   looks the same on every page. Doubled classes beat page-scoped rules. */
+.ui-picker-dialog.ui-picker-dialog button {
+  border: 0 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+  line-height: 1.2;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.ui-picker-dialog.ui-picker-dialog .ui-calendar-week button {
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+}
+.ui-picker-dialog.ui-picker-dialog .ui-calendar-week button:hover { background: rgba(31, 113, 110, 0.09); }
+.ui-picker-dialog.ui-picker-dialog .ui-calendar-week [data-outside='true'] { color: rgb(var(--admin-subtle)) !important; opacity: 0.7; }
+.ui-picker-dialog.ui-picker-dialog .ui-calendar-week [aria-current='date'] { box-shadow: inset 0 0 0 1.5px var(--brand-600); }
+.ui-picker-dialog.ui-picker-dialog .ui-calendar-week [aria-selected='true'] { background: var(--brand-600); color: #fff !important; box-shadow: none; }
+.ui-picker-dialog.ui-picker-dialog :is(.ui-calendar-heading, .ui-calendar-months) button {
+  height: auto !important;
+  padding: 6px 9px !important;
+  border-radius: 12px !important;
+}
+.ui-picker-dialog.ui-picker-dialog :is(.ui-calendar-heading, .ui-calendar-months) button:hover { background: rgba(31, 113, 110, 0.09); }
+.ui-picker-dialog.ui-picker-dialog .ui-calendar-months [aria-selected='true'],
+.ui-picker-dialog.ui-picker-dialog .ui-calendar-months [aria-current='date'] { box-shadow: inset 0 0 0 1.5px var(--brand-600); }
+.ui-picker-dialog.ui-picker-dialog .ui-calendar { width: 266px !important; }
+.ui-picker-trigger.ui-picker-trigger input,
+.ui-picker-trigger.ui-picker-trigger input:focus,
+.ui-picker-trigger.ui-picker-trigger input:focus-visible {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+}
