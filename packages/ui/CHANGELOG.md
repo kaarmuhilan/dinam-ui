@@ -1,5 +1,11 @@
 # @dinam/ui
 
+## 0.2.2
+
+### Patch Changes
+
+- Date picker: use the real `--admin-text-muted` token (was the undefined `--admin-subtle`), so outside-month days and weekday labels are grey; day and month text uses the admin text colour instead of inheriting the page's.
+
 ## 0.2.1
 
 ### Patch Changes
