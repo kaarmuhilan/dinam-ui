@@ -1,4 +1,4 @@
-import { mount, key, settle } from './dom';
+import { mount, key, settle, until } from './dom';
 import { useState, act } from 'react';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -21,7 +21,7 @@ test('keyboard opens, moves and selects an option, preserving icons and meta', a
     assert.match(list.textContent!, /Meta 1/);
     await key(list, 'ArrowDown'); await key(list, 'Enter'); await settle();
     assert.match(button.textContent!, /Option 2/);
-    assert.equal(document.querySelector('[role="listbox"]'), null);
+    assert.ok(await until(() => document.querySelector('[role="listbox"]') === null), 'listbox closes after selecting');
   } finally { await view.unmount(); }
 });
 test('ten or more options expose search and filter the list', async () => {

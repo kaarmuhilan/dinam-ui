@@ -16,3 +16,9 @@ export async function key(node: Element, value: string, shiftKey = false) {
   await act(async () => { node.dispatchEvent(new window.KeyboardEvent('keydown', { key: value, shiftKey, bubbles: true, cancelable: true })); });
 }
 export async function settle() { await act(async () => { await new Promise(resolve => setTimeout(resolve, 40)); }); }
+/** Polls until the check passes or the timeout runs out; for UI that closes with a transition. */
+export async function until(check: () => boolean, timeout = 2000) {
+  const end = Date.now() + timeout;
+  while (!check() && Date.now() < end) await settle();
+  return check();
+}

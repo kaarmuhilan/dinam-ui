@@ -24,3 +24,32 @@ test('show renders a status, Undo calls its handler and expiry removes the toast
     assert.equal(document.querySelector('[role="status"]'), null);
   } finally { await view.unmount(); context.mock.timers.reset(); }
 });
+
+test('tones map to roles and timings; negative stays; legacy error is negative; stack keeps 3', async context => {
+  context.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: 1000 });
+  function Trigger() {
+    const toast = useToast();
+    return <>
+      <button onClick={() => toast.show({ message: 'Bad', error: true })}>Legacy</button>
+      <button onClick={() => toast.show({ message: 'Heads up', tone: 'warning', description: 'Due soon' })}>Warn</button>
+      <button onClick={() => toast.show({ message: 'Info', tone: 'info' })}>Info</button>
+    </>;
+  }
+  const view = await mount(<ToastProvider><Trigger /></ToastProvider>);
+  try {
+    const [legacy, warn, info] = view.container.querySelectorAll('button');
+    await click(legacy);
+    const alert = document.querySelector('[role="alert"]')!;
+    assert.ok(alert.classList.contains('ui-toast-negative'));
+    await click(warn);
+    assert.match(document.querySelector('.ui-toast-warning')!.textContent!, /Heads up.*Due soon/);
+    await act(async () => context.mock.timers.tick(7999));
+    assert.ok(document.querySelector('.ui-toast-warning'));
+    await act(async () => context.mock.timers.tick(1));
+    assert.equal(document.querySelector('.ui-toast-warning'), null);
+    assert.ok(document.querySelector('[role="alert"]'), 'negative stays until closed');
+    await click(info); await click(info); await click(info);
+    assert.equal(document.querySelectorAll('.ui-toast').length, 3, 'max three at once');
+    assert.equal(document.querySelector('[role="alert"]'), null, 'oldest dropped first');
+  } finally { await view.unmount(); context.mock.timers.reset(); }
+});
