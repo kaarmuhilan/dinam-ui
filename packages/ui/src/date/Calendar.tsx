@@ -78,6 +78,7 @@ export function Calendar({
               <button
                 key={day}
                 type="button"
+                aria-current={day.slice(0, 7) === view.slice(0, 7) ? 'date' : undefined}
                 onClick={() => {
                   setView(day);
                   setJump(false);

@@ -38,7 +38,7 @@ export function formatDate(
   options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' },
 ) {
   return value && Number.isFinite(+utc(value))
-    ? new Intl.DateTimeFormat('en-GB', { ...options, timeZone: 'UTC' }).format(utc(value))
+    ? new Intl.DateTimeFormat('en-GB', { ...options, timeZone: 'UTC' }).format(utc(value)).replace(/\bSept\b/, 'Sep')
     : '';
 }
 export function monthGrid(value: string, weekStartsOn = 0) {
