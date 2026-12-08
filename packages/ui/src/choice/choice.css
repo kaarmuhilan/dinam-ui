@@ -9,7 +9,7 @@
 .ui-option-card[role=radio][aria-checked=true] .ui-option-mark { background:var(--surface);box-shadow:inset 0 0 0 4px var(--brand-600); }
 .ui-segmented button:hover { color:var(--text); }
 .ui-segmented button[aria-checked=true] { color:var(--text);background:var(--surface);box-shadow:0 1px 2px rgba(16,42,44,.12),0 0 0 1px rgba(16,42,44,.06); }
-.ui-chip { height:34px;padding:0 13px;font-size:13.5px;font-weight:500;transition:all var(--dur-base) var(--ease); }
+.ui-chip { height:34px;padding:0 13px;font-size:13.5px;font-weight:500; }
 .ui-chip-count { font-family:var(--font-mono);font-size:11.5px;color:var(--muted); }
 .ui-chip[aria-pressed=true] { background:linear-gradient(180deg,var(--brand-400),var(--brand-600));border-color:var(--brand-600);color:var(--surface);box-shadow:0 4px 10px -4px rgba(11,92,96,.55); }
 .ui-chip[aria-pressed=true] .ui-chip-count { color:rgba(255,255,255,.85); }

@@ -1,0 +1,76 @@
+html[data-ui-modal] body { overflow: hidden !important; }
+.ui-modal {
+  --enter-ease: var(--ease, cubic-bezier(.2,.8,.2,1));
+  --exit-ease: var(--ease-exit, cubic-bezier(.4,0,1,1));
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+}
+.ui-modal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(12 10 9 / 50%);
+  animation: ui-backdrop-in var(--dur-overlay-exit, 200ms) linear backwards;
+}
+.ui-modal[data-kind=drawer]::before { backdrop-filter: blur(2px); }
+.ui-modal[data-closing=true]::before { animation: ui-backdrop-out var(--dur-backdrop-exit, 190ms) linear both; }
+.ui-modal[data-closing=true] > .ui-modal-panel { pointer-events: none; }
+.ui-modal[data-kind=dialog] > .ui-modal-panel {
+  border-radius: 1rem 1rem 0 0;
+  animation: ui-sheet-in var(--dur-sheet-enter, 300ms) var(--enter-ease) backwards;
+}
+.ui-modal[data-kind=dialog][data-closing=true] > .ui-modal-panel {
+  animation: ui-sheet-out var(--dur-overlay-exit, 200ms) var(--exit-ease) both;
+}
+.ui-modal[data-kind=drawer] > .ui-modal-panel {
+  animation: ui-panel-in var(--dur-panel-enter, 260ms) var(--enter-ease) backwards;
+}
+.ui-modal[data-kind=drawer][data-closing=true] > .ui-modal-panel {
+  animation: ui-panel-out var(--dur-overlay-exit, 200ms) var(--exit-ease) both;
+}
+@media (max-width: 719.98px) {
+  .ui-modal[data-kind=dialog] > .ui-modal-panel { max-width: none; }
+  .ui-modal[data-swap=in][data-closing=false]::before { animation: none; }
+  .ui-modal[data-swap=out] { pointer-events: none; }
+  .ui-modal[data-swap=out]::before { visibility: hidden; }
+  .ui-modal[data-kind=dialog][data-swap=in][data-closing=false] > .ui-modal-panel {
+    animation: ui-backdrop-in var(--dur-base, 180ms) var(--enter-ease) backwards;
+  }
+  .ui-modal[data-kind=dialog][data-swap=out][data-closing=true] > .ui-modal-panel {
+    animation: ui-swap-out var(--dur-base, 180ms) var(--exit-ease) both;
+  }
+  .ui-modal-content[data-replacement=true] { animation: ui-backdrop-in var(--dur-base, 180ms) var(--enter-ease) backwards; }
+}
+/* Confirmation always uses the centred dialog, including on phones. */
+.ui-modal[data-kind=confirm]::before { background: rgb(0 0 0 / 78%); backdrop-filter: blur(2px); }
+.ui-modal[data-kind=confirm] { align-items: center; justify-content: center; padding: 1rem; }
+.ui-modal[data-kind=confirm] > .ui-modal-panel {
+  animation: ui-dialog-in var(--dur-dialog-enter, 220ms) var(--enter-ease) backwards;
+}
+.ui-modal[data-kind=confirm][data-closing=true] > .ui-modal-panel {
+  animation: ui-dialog-out var(--dur-base, 180ms) var(--exit-ease) both;
+}
+@media (min-width: 720px) {
+  .ui-modal[data-kind=dialog] { align-items: center; justify-content: center; padding: 1rem; }
+  .ui-modal[data-kind=dialog] > .ui-modal-panel {
+    border-radius: 1rem;
+    animation: ui-dialog-in var(--dur-dialog-enter, 220ms) var(--enter-ease) backwards;
+  }
+  .ui-modal[data-kind=dialog][data-closing=true] > .ui-modal-panel {
+    animation: ui-dialog-out var(--dur-base, 180ms) var(--exit-ease) both;
+  }
+}
+@keyframes ui-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ui-backdrop-out { to { opacity: 0; } }
+@keyframes ui-swap-out { to { opacity: 0; } }
+@keyframes ui-sheet-in { from { transform: translateY(100%); } }
+@keyframes ui-sheet-out { to { transform: translateY(100%); } }
+@keyframes ui-panel-in { from { transform: translateX(100%); } }
+@keyframes ui-panel-out { to { transform: translateX(100%); } }
+@keyframes ui-dialog-in { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+@keyframes ui-dialog-out { to { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  .ui-modal::before, .ui-modal > .ui-modal-panel, .ui-modal-content { animation: none !important; }
+}

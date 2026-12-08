@@ -1,0 +1,9 @@
+@media (prefers-reduced-motion: no-preference) {
+  button[data-press], button.ui-chip, button.ui-icon-press {
+    transition-property: background-color, border-color, color, box-shadow, opacity, filter, scale;
+    transition-duration: var(--dur-press, 140ms);
+    transition-timing-function: var(--ease, cubic-bezier(.2,.8,.2,1));
+  }
+  button[data-press]:enabled:active, button.ui-chip:enabled:active { scale: .97; }
+  button[data-press=ui-icon-press]:enabled:active, button.ui-icon-press:enabled:active { scale: .92; }
+}
