@@ -3,6 +3,8 @@ import {
   createContext,
   useContext,
   useEffect,
+  useLayoutEffect,
+  useCallback,
   useRef,
   useState,
   type ReactNode,
@@ -46,18 +48,37 @@ function lifeOf(toast: ToastItemValue) {
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<ToastItemValue[]>([]);
+  const [pending, setPending] = useState<ToastItemValue[]>([]);
   const guard = useRef<(() => Promise<boolean>) | null>(null),
     sequence = useRef(0);
   const [context] = useState<ToastContextValue>(() => ({
     show: (value) => {
       const tone: ToastTone = value.tone ?? (value.error ? 'negative' : 'positive');
-      setToasts((list) => [...list, { ...value, tone, id: ++sequence.current }].slice(-MAX_TOASTS));
+      const item = { ...value, tone, id: ++sequence.current };
+      setPending(list => [...list, item].slice(-MAX_TOASTS));
     },
     setUndoGuard: (value) => {
       guard.current = value;
     },
   }));
-  const remove = (id: number) => setToasts((list) => list.filter((toast) => toast.id !== id));
+  // Check after the commit so show() and setOpen(false) in the same handler
+  // observe the closing overlay, regardless of call order.
+  useLayoutEffect(() => {
+    if (!pending.length) return;
+    function flush() {
+      if (document.querySelector('.ui-modal[data-closing="true"]')) return false;
+      const ready = pending.filter(item => !item.expiresAt || Date.parse(item.expiresAt) > Date.now());
+      setToasts(list => [...list, ...ready].slice(-MAX_TOASTS));
+      const lastId = pending[pending.length - 1].id;
+      setPending(list => list.filter(item => item.id > lastId));
+      return true;
+    }
+    if (flush()) return;
+    const observer = new MutationObserver(() => { if (flush()) observer.disconnect(); });
+    observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-closing'] });
+    return () => observer.disconnect();
+  }, [pending]);
+  const remove = useCallback((id: number) => setToasts(list => list.filter(toast => toast.id !== id)), []);
   return (
     <ToastContext.Provider value={context}>
       {children}
@@ -65,7 +86,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         createPortal(
           <div className="admin-theme ui-toast-stack">
             {toasts.map((toast) => (
-              <ToastItem key={toast.id} toast={toast} guard={guard} onClose={() => remove(toast.id)} onError={context.show} />
+              <ToastItem key={toast.id} toast={toast} guard={guard} onRemove={remove} onError={context.show} />
             ))}
           </div>,
           document.body,
@@ -77,27 +98,42 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 function ToastItem({
   toast,
   guard,
-  onClose,
+  onRemove,
   onError,
 }: {
   toast: ToastItemValue;
   guard: { current: (() => Promise<boolean>) | null };
-  onClose: () => void;
+  onRemove: (id: number) => void;
   onError: (value: ToastInput) => void;
 }) {
   const [busy, setBusy] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const onClose = () => setClosing(true);
+  useLayoutEffect(() => {
+    if (!closing) return;
+    const finish = () => onRemove(toast.id);
+    const preference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (preference?.matches) { finish(); return; }
+    const changed = () => { if (preference.matches) finish(); };
+    preference?.addEventListener?.('change', changed);
+    const timer = setTimeout(finish, 230);
+    return () => {
+      clearTimeout(timer);
+      preference?.removeEventListener?.('change', changed);
+    };
+  }, [closing, onRemove, toast.id]);
   const life = useRef(lifeOf(toast));
   const left = useRef(life.current);
   useEffect(() => {
-    if (busy || paused || !life.current) return;
+    if (closing || busy || paused || !life.current) return;
     const started = Date.now();
     const timer = setTimeout(onClose, Math.max(0, left.current));
     return () => {
       clearTimeout(timer);
       left.current -= Date.now() - started;
     };
-  }, [busy, paused]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [busy, closing, paused]);
 
   async function undo() {
     if (!toast.undo || busy) return;
@@ -117,6 +153,11 @@ function ToastItem({
   return (
     <div
       className={`ui-toast ui-toast-${toast.tone}`}
+      data-closing={closing}
+      onClickCapture={event => { if (closing) { event.preventDefault(); event.stopPropagation(); } }}
+      onAnimationEnd={event => {
+        if (closing && event.target === event.currentTarget && event.animationName === 'ui-toast-out') onRemove(toast.id);
+      }}
       role={toast.tone === 'negative' ? 'alert' : 'status'}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -129,11 +170,11 @@ function ToastItem({
       <div className="ui-toast-actions">
         {toast.action}
         {toast.undo && (
-          <button type="button" className="ui-toast-action" onClick={() => void undo()} disabled={busy}>
+          <button type="button" className="ui-toast-action" onClick={() => void undo()} disabled={busy || closing}>
             {busy ? 'Undoing…' : 'Undo'}
           </button>
         )}
-        <button type="button" className="ui-toast-close" aria-label="Dismiss notification" disabled={busy} onClick={onClose}>
+        <button type="button" className="ui-toast-close" aria-label="Dismiss notification" disabled={busy || closing} onClick={onClose}>
           <X size={14} strokeWidth={2.2} />
         </button>
       </div>

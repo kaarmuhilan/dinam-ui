@@ -1,6 +1,6 @@
 {
   "name": "@dinam/ui",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "type": "module",
   "exports": {
     ".": {
@@ -26,16 +26,17 @@
     "ladle:build": "ladle build",
     "build": "tsup && npm run build:css",
     "build:css": "tailwindcss -c tailwind.build.config.js -i src/styles.css -o dist/styles.css --minify",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "test:browser": "npm run build && node --test tests/browser/motion.test.mjs"
   },
   "peerDependencies": {
-    "react": "^18.3.1 || ^19.0.0",
-    "react-dom": "^18.3.1 || ^19.0.0",
     "@headlessui/react": "^2.2.0",
-    "lucide-react": ">=0.344.0 <2"
+    "lucide-react": ">=0.344.0 <2",
+    "react": "^18.3.1 || ^19.0.0",
+    "react-dom": "^18.3.1 || ^19.0.0"
   },
   "dependencies": {
-    "@dinam/tokens": "^0.1.0"
+    "@dinam/tokens": "^0.2.3"
   },
   "devDependencies": {
     "@eslint/js": "^9.9.1",
@@ -46,12 +47,14 @@
     "@types/react": "^18.3.5",
     "@types/react-dom": "^18.3.0",
     "autoprefixer": "^10.4.18",
+    "esbuild": "^0.27.7",
     "eslint": "^9.9.1",
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
     "eslint-plugin-react-refresh": "^0.4.11",
     "globals": "^15.9.0",
     "jsdom": "^26.1.0",
     "lucide-react": "^0.344.0",
+    "playwright-core": "^1.65.2",
     "postcss": "^8.4.35",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
