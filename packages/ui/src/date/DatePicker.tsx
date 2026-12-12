@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 import { useId, useRef, useState } from 'react';
-import { CalendarDays, ChevronDown } from 'lucide-react';
+import { CalendarDays, ChevronDown, X } from 'lucide-react';
 import { addDays, formatDate, parseDate, rangePresets, studioToday, type DateRange } from '../lib/dates';
 import { useMobilePicker } from '../lib/useMobilePicker';
 import { Calendar } from './Calendar';
@@ -138,6 +138,10 @@ export function DatePicker(props: DatePickerProps) {
               }}
             />
             <small>{!issue && formatDate(current.from, { weekday: 'short' })}</small>
+            {current.from && !disabled && <button type="button" aria-label={'Clear ' + label}
+              onClick={() => { props.onChange(null); setTyping(null); setIssue(''); props.onValidityChange?.(!required); }}>
+              <X size={13} />
+            </button>}
             <button
               type="button"
               disabled={disabled}

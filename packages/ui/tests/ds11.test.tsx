@@ -191,7 +191,7 @@ test('typed time describes the assumption and clears a stale time on invalid inp
     const input = view.container.querySelector('input')!;
     await type(input, '3');
     assert.equal(minutes, 900);
-    assert.match(view.container.textContent!, /3:00 pm — assumed pm/);
+    assert.match(view.container.textContent!, /Read as pm. Add “am” for morning/);
     await type(input, '33:90');
     assert.equal(minutes, null);
     assert.equal(input.validity.valid, false);

@@ -27,7 +27,7 @@
     "build": "tsup && npm run build:css",
     "build:css": "tailwindcss -c tailwind.build.config.js -i src/styles.css -o dist/styles.css --minify",
     "prepack": "npm run build",
-    "test:browser": "npm run build && node --test tests/browser/motion.test.mjs"
+    "test:browser": "npm run build && node --test tests/browser/*.test.mjs"
   },
   "peerDependencies": {
     "@headlessui/react": "^2.2.0",

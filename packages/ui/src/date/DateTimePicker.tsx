@@ -6,6 +6,7 @@ import { TimeWheel } from './TimeWheel';
 import { Calendar } from './Calendar';
 import { PickerDialog } from './PickerDialog';
 import { TimeInput } from '../field/TimeInput';
+import { TimeOptionGrid } from '../field/TimeOptionGrid';
 import { addDays, formatDate, parseDate, studioToday } from '../lib/dates';
 import { clockTime, displayTime } from '../lib/time';
 import { useMobilePicker } from '../lib/useMobilePicker';
@@ -60,7 +61,6 @@ export function DateTimePicker({
   const [start, setStart] = useState<number | null>(null),
     [duration, setDuration] = useState(60);
   const [tbc, setTbc] = useState(false),
-    [part, setPart] = useState(0),
     [custom, setCustom] = useState(false);
   const [invalidTime, setInvalidTime] = useState(false);
   const end = start === null ? null : start + duration,
@@ -73,7 +73,6 @@ export function DateTimePicker({
   const overlap = (s: number, e: number) =>
     slots.filter((slot) => minutes(slot.start) < e && minutes(slot.end) > s);
   const clashes = start !== null && end !== null && !tbc ? overlap(start, needsEnd ? end : start + 1) : [];
-  const periods = ['Morning', 'Afternoon', 'Evening'];
   function chooseDay(next: string) {
     setDay(next);
     setText(formatDate(next));
@@ -85,7 +84,6 @@ export function DateTimePicker({
     setTbc(allowTimeTbc && value.timeTbc);
     const initial = value.start ? minutes(value.start) : null;
     setStart(initial ?? (mobile ? 540 : null));
-    setPart(initial === null || initial < 720 ? 0 : initial < 1020 ? 1 : 2);
     setDuration(value.end && initial !== null ? minutes(value.end) - initial : 60);
     setCustom(false);
     setInvalidTime(false);
@@ -103,7 +101,6 @@ export function DateTimePicker({
         .filter(Boolean)
         .join(' · ')
     : 'Choose date and time';
-  const bounds = [300, 720, 1020, 1440];
   return (
     <div className="ui-date-field">
       <label htmlFor={id ?? uid}>{label}</label>
@@ -202,53 +199,18 @@ export function DateTimePicker({
                       <TimeInput
                         label="Start time"
                         value={start}
-                        step={1}
+                        step={timeStep}
                         onChange={(n, ok) => {
                           setStart(n);
                           setInvalidTime(!ok);
                         }}
                       />
                     )}
-                    {!mobile && (
-                      <>
-                        <div className="ui-picker-periods">
-                          {periods.map((p, i) => (
-                            <button
-                              key={p}
-                              type="button"
-                              aria-pressed={part === i}
-                              onClick={() => setPart(i)}
-                            >
-                              {p}
-                            </button>
-                          ))}
-                        </div>
-                        <div className="ui-picker-slots">
-                          {Array.from(
-                            { length: Math.ceil((bounds[part + 1] - bounds[part]) / timeStep) },
-                            (_, i) => {
-                              const n = bounds[part] + i * timeStep;
-                              return (
-                                <button
-                                  type="button"
-                                  key={n}
-                                  data-busy={overlap(n, n + timeStep).length > 0}
-                                  data-between={start !== null && end !== null && n > start && n < end}
-                                  aria-label={displayTime(n)}
-                                  aria-pressed={start === n}
-                                  onClick={() => {
-                                    setStart(n);
-                                    setInvalidTime(false);
-                                  }}
-                                >
-                                  {displayTime(n).split(' ')[0]}
-                                </button>
-                              );
-                            },
-                          )}
-                        </div>
-                      </>
-                    )}
+                    {!mobile && <TimeOptionGrid id={uid + '-time'} label="Start time options"
+                      step={timeStep} value={start}
+                      busy={n => overlap(n, n + timeStep).length > 0}
+                      between={n => start !== null && end !== null && n > start && n < end}
+                      onPick={n => { setStart(n); setInvalidTime(false); }} />}
                     {needsEnd && (
                       <>
                         <strong>Duration</strong>
@@ -283,7 +245,7 @@ export function DateTimePicker({
                           <TimeInput
                             label="End time"
                             value={end !== null && end < 1440 && duration > 0 ? end : null}
-                            step={1}
+                            step={timeStep}
                             onChange={(n) => setDuration(n !== null && start !== null ? n - start : 0)}
                           />
                         )}
@@ -301,7 +263,6 @@ export function DateTimePicker({
                         type="button"
                         onClick={() => {
                           setStart(start + 720);
-                          setPart(1);
                         }}
                       >
                         After midnight · Change to {displayTime(start + 720)}

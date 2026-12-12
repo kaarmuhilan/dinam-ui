@@ -34,7 +34,7 @@ export { StickyFooter, type FooterStatus } from './layout/StickyFooter';
 export { MoneyInput } from './field/MoneyInput';
 export { parseMoney, formatMoney } from './lib/money';
 export { normalizePhone, nationalDigits, COUNTRIES } from './lib/phone';
-export { parseTime, clockTime, displayTime } from './lib/time';
+export { parseTime, clockTime, displayTime, toClock, fromClock } from './lib/time';
 export { PhoneInput } from './field/PhoneInput';
 export { TimeInput } from './field/TimeInput';
 export { DurationInput } from './field/DurationInput';
@@ -51,3 +51,5 @@ export { SearchCombobox } from './search/SearchCombobox';
 export { Stepper, type Step, type StepperProps } from './stepper/Stepper';
 export { NavItem } from './navigation/NavItem';
 export { FileUpload, ImageUpload, Attach, type UploadedFile, type Upload, type FileUploadProps } from './upload/FileUpload';
+
+export { TimePicker, type TimePickerProps } from './field/TimePicker';

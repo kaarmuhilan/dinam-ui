@@ -7,6 +7,7 @@
 @import './feedback/toast.css';
 @import './field/form-controls.css';
 @import './field/numeric-fields.css';
+@import './field/time-picker.css';
 @import './field/qty-stepper.css';
 @import './layout/sticky-footer.css';
 @import './navigation/navigation.css';

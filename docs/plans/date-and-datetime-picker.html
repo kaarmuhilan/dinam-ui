@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Design system — DatePicker &amp; DateTimePicker</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;font-feature-settings:"cv11","ss01";color:#14201F;font-size:14px;-webkit-font-smoothing:antialiased;background:
+ radial-gradient(700px 500px at 6% 2%,rgba(11,92,96,.22),transparent 65%),
+ radial-gradient(700px 500px at 95% 8%,rgba(127,211,204,.38),transparent 65%),
+ radial-gradient(700px 600px at 10% 35%,rgba(207,224,245,.9),transparent 65%),
+ radial-gradient(700px 600px at 92% 50%,rgba(224,216,245,.85),transparent 65%),
+ radial-gradient(700px 600px at 8% 75%,rgba(198,231,211,.8),transparent 65%),
+ radial-gradient(700px 600px at 94% 95%,rgba(242,221,184,.75),transparent 65%),#EEF3F3}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.pg{max-width:1200px;margin:0 auto;padding:48px 32px 64px}
+h1{margin:0;font-size:28px;font-weight:700;letter-spacing:-.02em}
+.lead{margin:8px 0 0;color:#5B6766;font-size:15px;max-width:800px;line-height:1.55}
+h2{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.glass{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 20px 50px -24px rgba(16,42,44,.25);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.sec{margin-top:32px;border-radius:20px}
+.sech{display:flex;align-items:baseline;gap:12px;padding:20px 24px;border-bottom:1px solid rgba(16,42,44,.07)}
+.sech p{margin:0;color:#5B6766;font-size:13.5px}
+.cap{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5B6766;margin-bottom:10px}
+.note{font-size:12.5px;color:#5B6766;margin:10px 0 0;line-height:1.5}
+.g2{display:grid;grid-template-columns:1fr 1fr}.g3{display:grid;grid-template-columns:repeat(3,1fr)}.g5{display:grid;grid-template-columns:repeat(5,1fr)}
+.g2>div,.g3>div,.g5>div{padding:20px 24px;border-right:1px solid rgba(16,42,44,.07);min-width:0}
+.g2>div:last-child,.g3>div:last-child,.g5>div:last-child{border-right:0}
+/* ---------- field ---------- */
+.f{display:flex;flex-direction:column;gap:6px}
+.fl{font-size:13.5px;font-weight:600;display:flex;gap:6px;align-items:baseline}.fl .req{color:#B42318}
+.fh{font-size:12.5px;color:#5B6766;margin:0}
+.fe{display:flex;align-items:center;gap:5px;font-size:12.5px;color:#B42318;font-weight:500;margin:0}
+.dt{--bd:rgba(16,42,44,.2);display:flex;align-items:center;gap:10px;height:38px;padding:0 6px 0 12px;box-sizing:border-box;border:1px solid var(--bd);border-radius:12px;
+ background:rgba(255,255,255,.92);box-shadow:inset 0 1px 2px rgba(16,42,44,.05);transition:border-color .12s,box-shadow .18s cubic-bezier(.2,.8,.2,1);cursor:text}
+.dt:hover{--bd:rgba(16,42,44,.38)}
+.dt:focus-within,.dt.open,.dt.is-f{--bd:#0B5C60;background:#FFFFFF;box-shadow:0 0 0 3px #CFE5E4,0 6px 16px -10px rgba(11,92,96,.4)}
+.dt.is-e{--bd:#B42318;background:rgba(254,243,242,.6)}.dt.is-e:focus-within{box-shadow:0 0 0 3px #FBD5D1}
+.dt.is-d{background:rgba(16,42,44,.05);--bd:rgba(16,42,44,.1);color:#8A9695;box-shadow:none;cursor:not-allowed}
+.dt .ci{color:#0B5C60;display:inline-flex}
+.dt.is-d .ci{color:#A9B6B5}
+.dt input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14px;color:inherit;height:100%;padding:0}
+.dt input::placeholder{color:#8A9695}
+.dt .wd{font-size:12.5px;color:#5B6766;white-space:nowrap}
+.dt .tg{width:28px;height:28px;border:0;border-radius:999px;background:none;color:#5B6766;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .12s,transform .18s}
+.dt .tg:hover{background:rgba(16,42,44,.07);color:#14201F}
+.dt.open .tg{transform:rotate(180deg);color:#0B5C60}
+.dt .clr{width:22px;height:22px;border:0;border-radius:50%;background:rgba(16,42,44,.08);color:#43504F;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.dt .clr:hover{background:rgba(16,42,44,.16)}
+/* ---------- popover ---------- */
+.anchor{position:relative}
+.pop{position:absolute;z-index:30;top:calc(100% + 8px);left:0;display:flex;border-radius:20px;overflow:hidden;
+ background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.95);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+ box-shadow:inset 0 1px 0 #FFFFFF,0 28px 60px -20px rgba(16,42,44,.45),0 2px 8px rgba(16,42,44,.06);animation:pIn .2s cubic-bezier(.2,.8,.2,1);transform-origin:top left}
+.pop.static{position:relative;top:0;animation:none}
+@keyframes pIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.pre{width:172px;padding:12px 8px;border-right:1px solid rgba(16,42,44,.07);background:rgba(245,247,247,.6);display:flex;flex-direction:column;gap:2px}
+.pre .pl{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5B6766;padding:4px 10px 6px}
+.pre button{display:flex;justify-content:space-between;align-items:center;gap:6px;height:32px;padding:0 10px;border:0;border-radius:10px;background:none;font:inherit;font-size:13px;color:#14201F;text-align:left;cursor:pointer;transition:background-color .12s}
+.pre button:hover{background:rgba(11,92,96,.08)}
+.pre button[aria-pressed="true"]{background:rgba(227,240,240,.9);color:#0B4F52;font-weight:600}
+.pre button small{font-size:11px;color:#8A9695;font-family:'JetBrains Mono',monospace}
+.cal{width:300px;padding:14px 14px 12px}
+.ch{display:flex;align-items:center;gap:4px;margin-bottom:10px}
+.ch .ttl{flex:1;display:flex;align-items:center;gap:4px;height:32px;padding:0 10px;border:0;border-radius:999px;background:none;font:inherit;font-size:15px;font-weight:700;color:#14201F;cursor:pointer;letter-spacing:-.01em}
+.ch .ttl:hover{background:rgba(16,42,44,.06)}
+.ch .ttl span{color:#5B6766;display:inline-flex;transition:transform .18s}
+.ch .ttl[aria-expanded="true"] span{transform:rotate(180deg)}
+.nav{width:32px;height:32px;border:0;border-radius:999px;background:none;color:#43504F;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .12s}
+.nav:hover{background:rgba(16,42,44,.07);color:#14201F}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:4px}
+.wk span{text-align:center;font-size:11px;font-weight:700;letter-spacing:.06em;color:#8A9695;height:24px;line-height:24px}
+.wk span.we{color:#B7791F}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px}
+.d{position:relative;height:38px;border:0;background:none;font:inherit;font-size:13.5px;color:#14201F;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.d .n{position:relative;z-index:1;width:36px;height:36px;border-radius:999px;display:flex;align-items:center;justify-content:center;transition:background-color .12s,color .12s,box-shadow .18s,transform .18s cubic-bezier(.2,.8,.2,1)}
+.d:hover .n{background:rgba(11,92,96,.09)}
+.d:active .n{transform:scale(.92)}
+.d.out{color:#A9B6B5}
+.d.we:not(.out) .n{color:#8A5A12}
+.d.past{color:#A9B6B5;cursor:not-allowed}.d.past:hover .n{background:none}
+.d.today .n{box-shadow:inset 0 0 0 1.5px #0B5C60;font-weight:700;color:#0B4F52}
+.d.sel .n,.d.rs .n,.d.re .n{background:linear-gradient(180deg,#2A8A8E,#0B5C60 55%,#08494C);color:#FFFFFF!important;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -6px rgba(11,92,96,.7);animation:pick .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes pick{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.d.inr::before,.d.rs::before,.d.re::before{content:"";position:absolute;top:2px;bottom:2px;left:0;right:0;background:rgba(207,229,228,.75)}
+.d.rs::before{left:50%;border-radius:0}.d.re::before{right:50%}
+.d.rs.re::before{display:none}
+.d.inr.c0::before{border-radius:999px 0 0 999px;left:2px}.d.inr.c6::before{border-radius:0 999px 999px 0;right:2px}
+.d .bz{position:absolute;z-index:2;bottom:3px;left:50%;transform:translateX(-50%);display:flex;gap:2px}
+.d .bz i{width:4px;height:4px;border-radius:50%;background:#0B5C60}
+.d.full .bz i{background:#B7791F}
+.d.sel .bz i,.d.rs .bz i,.d.re .bz i{background:#FFFFFF}
+.d:focus-visible{outline:none}.d:focus-visible .n{box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #9FD0CE}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px 0 6px;animation:pIn .18s cubic-bezier(.2,.8,.2,1)}
+.mg button{height:44px;border:0;border-radius:14px;background:rgba(16,42,44,.04);font:inherit;font-size:13.5px;font-weight:600;color:#14201F;cursor:pointer;transition:background-color .12s}
+.mg button:hover{background:rgba(11,92,96,.1)}
+.mg button[aria-pressed="true"]{background:linear-gradient(180deg,#2A8A8E,#0B5C60);color:#FFFFFF}
+.yr{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-weight:700}
+.info{display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px 12px;border-radius:12px;background:rgba(16,42,44,.04);font-size:12.5px;color:#43504F;min-height:18px}
+.info .dot{width:8px;height:8px;border-radius:50%;flex:none;background:#0B5C60}
+.info.full .dot{background:#B7791F}.info.free .dot{background:#1E7B4C}
+.leg{display:flex;gap:14px;margin-top:8px;font-size:11.5px;color:#5B6766}
+.leg span{display:inline-flex;align-items:center;gap:5px}
+.leg i{width:6px;height:6px;border-radius:50%;background:#0B5C60;display:inline-block}
+.pf{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid rgba(16,42,44,.07);background:rgba(251,252,252,.6)}
+.pf .sum{flex:1;font-size:12.5px;color:#5B6766}.pf .sum b{color:#14201F}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 14px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(16,42,44,.18);background:rgba(255,255,255,.7);color:#14201F;transition:all .15s}
+.b:hover{border-color:#0B5C60;color:#0B4F52}
+.b.pos{background:linear-gradient(180deg,#2A8A8E,#0B5C60 55%,#08494C);border-color:#0A5458;color:#FFFFFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 12px -4px rgba(11,92,96,.55)}
+.b.pos:hover{color:#FFFFFF;transform:translateY(-1px)}
+.b.gh{border-color:transparent;background:none}.b.gh:hover{background:rgba(16,42,44,.06)}
+.kbd{font-family:'JetBrains Mono',monospace;font-size:11px;color:#5B6766;border:1px solid rgba(16,42,44,.15);border-bottom-width:2px;border-radius:6px;padding:0 5px;background:rgba(255,255,255,.8);line-height:16px}
+/* demo stage */
+.stage{min-height:520px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.stage .f{max-width:360px}
+/* states */
+.st{display:flex;flex-direction:column;gap:8px}
+/* mobile */
+.phone{width:300px;height:560px;border-radius:40px;background:#14201F;padding:10px;box-shadow:0 30px 60px -24px rgba(16,42,44,.5);margin:0 auto}
+.scr{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:radial-gradient(400px 300px at 20% 10%,rgba(11,92,96,.25),transparent 70%),#EEF3F3}
+.scr .dim{position:absolute;inset:0;background:rgba(16,42,44,.3)}
+.sheet{position:absolute;left:0;right:0;bottom:0;border-radius:24px 24px 0 0;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);padding:8px 14px 16px;box-shadow:0 -10px 30px -10px rgba(16,42,44,.35)}
+.sheet .gr{width:36px;height:4px;border-radius:2px;background:rgba(16,42,44,.2);margin:0 auto 10px}
+.sheet .chips{display:flex;gap:6px;overflow:hidden;margin-bottom:10px}
+.sheet .chips span{flex:none;height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(16,42,44,.15);display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.7)}
+.sheet .chips span.on{background:rgba(227,240,240,.9);border-color:#0B5C60;color:#0B4F52}
+.sheet .grid .d{height:36px}.sheet .grid .d .n{width:34px;height:34px}
+.sheet .b{height:44px;font-size:15px;width:100%;margin-top:10px}
+/* rules/tokens */
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:20px 24px 24px}
+.rule{border-radius:16px;padding:14px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.85);display:flex;flex-direction:column;gap:6px}
+.rule h4{margin:0;font-size:13.5px}.rule p{margin:0;font-size:12.5px;color:#5B6766;line-height:1.45}
+.tok{width:100%;border-collapse:collapse;font-size:13px}
+.tok td{padding:9px 24px;border-bottom:1px solid rgba(16,42,44,.06)}
+.tok tr:last-child td{border-bottom:0}
+.tok td:first-child{font-weight:600;width:200px}
+.tok td.mono{color:#0B4F52}
+
+
+/* ---------- API / modes ---------- */
+.api{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:28px;padding:24px;align-items:start;transition:min-height .25s cubic-bezier(.2,.8,.2,1)}
+.modes{display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:rgba(16,42,44,.07);margin-bottom:18px}
+.modes button{height:34px;padding:0 16px;border:0;border-radius:999px;background:none;font:inherit;font-size:13px;font-weight:600;color:#43504F;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .2s}
+.modes button[aria-pressed="true"]{background:linear-gradient(180deg,#FFFFFF,rgba(255,255,255,.85));color:#0B4F52;box-shadow:inset 0 1px 0 #FFFFFF,0 3px 10px -3px rgba(16,42,44,.25)}
+.modes code{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#5B6766}
+.code{border-radius:20px;background:rgba(20,32,31,.9);color:#D7E4E3;padding:18px 20px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.7;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 40px -20px rgba(16,42,44,.6);white-space:pre}
+.code .t{color:#7FD3CC}.code .a{color:#F2DDB8}.code .v{color:#C6E7D3}.code .c{color:#7F9897}.code .hl{display:inline-block;background:rgba(127,211,204,.16);border-radius:4px;padding:0 4px;margin:0 -4px}
+.props{width:100%;border-collapse:collapse;font-size:13px}
+.props th{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5B6766;text-align:left;padding:12px 12px 8px;border-bottom:1px solid rgba(16,42,44,.07)}
+.props td{padding:9px 12px;border-bottom:1px solid rgba(16,42,44,.06);vertical-align:top;line-height:1.45}
+.props tr:last-child td{border-bottom:0}
+.props th:first-child,.props td:first-child{padding-left:24px;width:170px}
+.props td:first-child{font-family:'JetBrains Mono',monospace;color:#0B4F52;font-weight:500}
+.props td.ty{font-family:'JetBrains Mono',monospace;font-size:12px;color:#43504F;width:230px}
+.props td.df{font-family:'JetBrains Mono',monospace;font-size:12px;color:#5B6766;width:110px}
+.props tr.tm td:first-child::after{content:"DateTimePicker";margin-left:6px;font-family:'Inter';font-size:10px;font-weight:700;letter-spacing:.04em;color:#0B5C60;background:rgba(227,240,240,.95);border-radius:999px;padding:1px 6px;vertical-align:1px}
+.mdiff{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.mdiff div{border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);font-size:12.5px;color:#43504F;line-height:1.45}
+.mdiff b{display:block;color:#14201F;margin-bottom:4px;font-size:13px}
+.mdiff div.on{border-color:#0B5C60;box-shadow:0 0 0 1px #0B5C60;background:rgba(227,240,240,.55)}
+/* ---------- date + time ---------- */
+.dtt{min-height:600px;padding:24px;display:grid;grid-template-columns:420px 1fr;gap:32px;align-items:start}
+.dtt .sumcard{border-radius:20px;padding:18px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #FFFFFF,0 10px 28px -18px rgba(16,42,44,.3);display:flex;flex-direction:column;gap:10px}
+.sumcard .big{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.sumcard .row{display:flex;gap:8px;align-items:center;font-size:13px;color:#43504F}
+.tp{width:300px;padding:14px;border-left:1px solid rgba(16,42,44,.07);display:flex;flex-direction:column;gap:10px}
+.tp .tl{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700}
+.tp .tl small{font-weight:500;color:#5B6766;font-size:12px}
+.tin{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid rgba(16,42,44,.2);border-radius:12px;background:rgba(255,255,255,.92)}
+.tin:focus-within{border-color:#0B5C60;box-shadow:0 0 0 3px #CFE5E4}
+.tin input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-family:'JetBrains Mono',monospace;font-size:13.5px}
+.tin.is-e{border-color:#B42318}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);padding:3px;border-radius:999px;background:rgba(16,42,44,.07)}
+.parts button{height:28px;border:0;border-radius:999px;background:none;font:inherit;font-size:12.5px;font-weight:600;color:#43504F;cursor:pointer;transition:all .18s}
+.parts button[aria-pressed="true"]{background:linear-gradient(180deg,#FFFFFF,rgba(255,255,255,.85));color:#0B4F52;box-shadow:inset 0 1px 0 #FFFFFF,0 2px 8px -2px rgba(16,42,44,.25)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:190px;overflow:auto;padding:2px}
+.sl{position:relative;height:34px;border:1px solid rgba(16,42,44,.12);border-radius:999px;background:rgba(255,255,255,.75);font:inherit;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#14201F;cursor:pointer;transition:all .15s cubic-bezier(.2,.8,.2,1)}
+.sl:hover{border-color:#0B5C60;color:#0B4F52;transform:translateY(-1px);box-shadow:0 4px 10px -4px rgba(11,92,96,.35)}
+.sl.busy{background:repeating-linear-gradient(135deg,rgba(214,150,40,.14) 0 6px,rgba(214,150,40,.05) 6px 12px);border-color:rgba(183,121,31,.35);color:#8A5A12}
+.sl.inr{background:rgba(207,229,228,.8);border-color:transparent;color:#0B4F52}
+.sl.on{background:linear-gradient(180deg,#2A8A8E,#0B5C60 55%,#08494C);border-color:#0A5458;color:#FFFFFF;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -6px rgba(11,92,96,.7);animation:pick .26s cubic-bezier(.2,.8,.2,1)}
+.durs{display:flex;gap:6px;flex-wrap:wrap}
+.durs button{height:30px;padding:0 12px;border:1px solid rgba(16,42,44,.15);border-radius:999px;background:rgba(255,255,255,.7);font:inherit;font-size:12.5px;font-weight:600;color:#43504F;cursor:pointer;transition:all .15s}
+.durs button:hover{border-color:#0B5C60;color:#0B4F52}
+.durs button[aria-pressed="true"]{background:rgba(227,240,240,.95);border-color:#0B5C60;color:#0B4F52;box-shadow:0 0 0 1px #0B5C60}
+.tbd{display:flex;align-items:center;gap:10px;font-size:13px;color:#43504F;cursor:pointer;user-select:none}
+.tsw{position:relative;width:32px;height:18px;border-radius:9px;background:rgba(16,42,44,.18);box-shadow:inset 0 1px 2px rgba(16,42,44,.2);transition:background .18s;flex:none}
+.tsw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(16,42,44,.35);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.tbd.on .tsw{background:linear-gradient(180deg,#2A8A8E,#0B5C60)}.tbd.on .tsw::after{transform:translateX(14px)}
+.clash{display:flex;gap:8px;align-items:flex-start;padding:9px 12px;border-radius:12px;background:rgba(251,241,225,.85);box-shadow:inset 3px 0 0 #B7791F;font-size:12.5px;color:#6E4A12;line-height:1.4}
+.agenda{display:flex;flex-direction:column;gap:4px;font-size:12.5px}
+.agenda div{display:flex;gap:8px;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(16,42,44,.04)}
+.agenda i{width:6px;height:6px;border-radius:50%;background:#B7791F;flex:none}
+.agenda .mono{color:#43504F;min-width:118px}
+.dis{opacity:.45;pointer-events:none}
+
+/* two-step header for date + time sheets */
+.sth{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:16px;background:rgba(16,42,44,.06);margin-bottom:12px}
+.sth button{display:flex;align-items:center;gap:8px;padding:6px 10px;border:0;border-radius:12px;background:none;font:inherit;text-align:left;cursor:pointer;color:#43504F}
+.sth button .k{width:22px;height:22px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;background:rgba(16,42,44,.1);color:#43504F}
+.sth button b{display:block;font-size:13px;line-height:1.2}
+.sth button small{display:block;font-size:11.5px;color:#5B6766;font-family:'JetBrains Mono',monospace}
+.sth button.on{background:linear-gradient(180deg,#FFFFFF,rgba(255,255,255,.88));box-shadow:inset 0 1px 0 #FFFFFF,0 3px 10px -3px rgba(16,42,44,.25);color:#14201F}
+.sth button.on .k{background:linear-gradient(180deg,#2A8A8E,#0B5C60);color:#FFFFFF}
+.sth button.done .k{background:#1E7B4C;color:#FFFFFF}
+.sth button.todo small{color:#B7791F}
+.ci2{display:inline-flex;align-items:center;gap:2px;color:#0B5C60}
+.ci2 .pl{font-size:10px;color:#A9B6B5;margin:0 1px}
+
+.mgrid{display:grid;grid-template-columns:340px 1fr;gap:24px}
+.mcol{display:flex;flex-direction:column;gap:14px;align-items:center;padding:18px 12px 22px;border-radius:20px;background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.8)}
+.mhead{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.mhead b{font-size:15px}.mhead span:last-child{font-size:12.5px;color:#5B6766}
+.ctag{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:#0B4F52;background:rgba(227,240,240,.95);border-radius:999px;padding:2px 10px;margin-bottom:4px}
+.arrow{align-self:center;color:#0B5C60;opacity:.6}
+/* mobile time sheet */
+.wheel{display:grid;grid-template-columns:1fr 1fr 64px;gap:6px;position:relative;height:150px;overflow:hidden;margin:6px 0 4px}
+.wheel::before{content:"";position:absolute;left:0;right:0;top:57px;height:36px;border-radius:12px;background:rgba(207,229,228,.7);z-index:0}
+.wheel div{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:0;font-family:'JetBrains Mono',monospace}
+.wheel span{height:36px;line-height:36px;font-size:15px;color:#A9B6B5}
+.wheel span.c{color:#0B4F52;font-weight:700;font-size:18px}
+.wheel span.n{color:#5B6766}
+.stp{display:flex;gap:6px;margin-bottom:10px}.stp span{flex:1;height:4px;border-radius:2px;background:rgba(16,42,44,.12)}.stp span.on{background:#0B5C60}
+@media (prefers-reduced-motion:reduce){.sl.on,.pop,.mg,.d.sel .n,.d.rs .n,.d.re .n{animation:none}}
+@media (prefers-reduced-transparency:reduce){.glass,.pop,.sheet{background:#FFFFFF;backdrop-filter:none;-webkit-backdrop-filter:none}}
+</style>
+
+<style>#dc-note{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;padding:10px 16px;border-radius:10px;background:#14201F;color:#fff;font:500 13px Inter,system-ui,sans-serif}</style>
+</head><body><div id="dc-root"></div><template id="dc-template">
+<div class="pg">
+ <div class="mono" style="font-size:12px;color:#0B5C60;font-weight:500;letter-spacing:.04em">DESIGN SYSTEM · DATE PICKER</div>
+ <h1 style="margin-top:6px">Date picker</h1>
+ <p class="lead">Built for studios: type a date or tap it, see the weekday instantly, and spot days that already have shoots before you book another. One component for event dates, follow-ups and report ranges.</p>
+ <section class="sec glass" style="position:relative;z-index:3"><div class="sech"><h2>Two components</h2><p><span class="mono">&lt;DatePicker&gt;</span> for dates, <span class="mono">&lt;DateTimePicker&gt;</span> for shoots and appointments. Same look, same calendar inside; pick the one that fits the field.</p></div><div class="api" style="min-height:{{ apiMin }}">
+ <div>
+  <div class="modes" role="group" aria-label="Component"><button type="button" aria-pressed="{{ apiDate }}" onClick="{{ apiSetDate }}"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg>Date only <code>&lt;DatePicker&gt;</code></button><button type="button" aria-pressed="{{ apiTime }}" onClick="{{ apiSetTime }}"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"></path></svg>Date + time <code>&lt;DateTimePicker&gt;</code></button></div>
+  <div class="f" style="max-width:420px"><span class="fl">{{ apiLabel }} <span class="req">*</span></span>
+   <div class="anchor">
+    <sc-if value="{{ apiDate }}"><div class="dt {{ apiCls }}" onClick="{{ apiToggle }}" style="cursor:pointer"><span class="ci"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg></span><span style="flex:1">{{ apiDateLabel }}</span><span class="wd">{{ apiWd }}</span><button type="button" class="tg" aria-label="Open calendar" aria-expanded="{{ apiOpen }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M8 10l4 4 4-4"></path></svg></button></div>
+     <sc-if value="{{ apiOpen }}"><div class="pop" role="dialog" aria-label="Choose event date">
+ <div class="pre"><span class="pl">Quick pick</span><sc-for list="{{ sPresets }}" as="p"><button type="button" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.n }}<small>{{ p.d }}</small></button></sc-for></div>
+ <div class="cal">
+ <div class="ch"><button type="button" class="ttl" aria-expanded="{{ sMonthsOpen }}" onClick="{{ sToggleMonths }}">{{ sTitle }}<span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M8 10l4 4 4-4"></path></svg></span></button>
+  <button type="button" class="nav" aria-label="Previous month" onClick="{{ sPrev }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 6l-6 6 6 6"></path></svg></button><button type="button" class="nav" aria-label="Next month" onClick="{{ sNext }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 6l6 6-6 6"></path></svg></button></div>
+ <sc-if value="{{ sMonthsOpen }}"><div class="yr"><button type="button" class="nav" aria-label="Previous year" onClick="{{ sPrevY }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 6l-6 6 6 6"></path></svg></button><span class="mono">{{ sYear }}</span><button type="button" class="nav" aria-label="Next year" onClick="{{ sNextY }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 6l6 6-6 6"></path></svg></button></div>
+  <div class="mg"><sc-for list="{{ sMonths }}" as="m"><button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">{{ m.n }}</button></sc-for></div></sc-if>
+ <sc-if value="{{ sDaysOpen }}"><div class="wk"><span class="we">SU</span><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span class="we">SA</span></div><div class="grid" role="grid"><sc-for list="{{ sDays }}" as="c"><button type="button" class="d {{ c.cls }}" aria-label="{{ c.aria }}" aria-pressed="{{ c.on }}" disabled="{{ c.dis }}" onClick="{{ c.pick }}"><span class="n">{{ c.n }}</span><sc-if value="{{ c.bz }}"><span class="bz"><i></i><sc-if value="{{ c.bz2 }}"><i></i></sc-if><sc-if value="{{ c.bz3 }}"><i></i></sc-if></span></sc-if></button></sc-for></div><div class="info {{ sInfoCls }}"><span class="dot"></span><span>{{ sInfo }}</span></div>
+<div class="leg"><span><i></i>1 booking</span><span><i></i><i></i>2+</span><span><i style="background:#B7791F"></i>Full day</span></div></sc-if>
+</div>
+</div></sc-if></sc-if>
+    <sc-if value="{{ apiTime }}"><div class="dt {{ apiCls }}" onClick="{{ apiToggle }}" style="cursor:pointer"><span class="ci2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg><span class="pl">+</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"></path></svg></span><span style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ apiTimeLabel }}</span><button type="button" class="tg" aria-label="Open date and time" aria-expanded="{{ apiOpen }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M8 10l4 4 4-4"></path></svg></button></div>
+     <sc-if value="{{ apiOpen }}"><div class="pop" role="dialog" aria-label="Choose date and time" style="flex-direction:column">
+ <div style="display:flex"><div class="cal">
+ <div class="ch"><button type="button" class="ttl" aria-expanded="{{ tMonthsOpen }}" onClick="{{ tToggleMonths }}">{{ tTitle }}<span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M8 10l4 4 4-4"></path></svg></span></button>
+  <button type="button" class="nav" aria-label="Previous month" onClick="{{ tPrev }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 6l-6 6 6 6"></path></svg></button><button type="button" class="nav" aria-label="Next month" onClick="{{ tNext }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 6l6 6-6 6"></path></svg></button></div>
+ <sc-if value="{{ tMonthsOpen }}"><div class="yr"><button type="button" class="nav" aria-label="Previous year" onClick="{{ tPrevY }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 6l-6 6 6 6"></path></svg></button><span class="mono">{{ tYear }}</span><button type="button" class="nav" aria-label="Next year" onClick="{{ tNextY }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 6l6 6-6 6"></path></svg></button></div>
+  <div class="mg"><sc-for list="{{ tMonths }}" as="m"><button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">{{ m.n }}</button></sc-for></div></sc-if>
+ <sc-if value="{{ tDaysOpen }}"><div class="wk"><span class="we">SU</span><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span class="we">SA</span></div><div class="grid" role="grid"><sc-for list="{{ tDays }}" as="c"><button type="button" class="d {{ c.cls }}" aria-label="{{ c.aria }}" aria-pressed="{{ c.on }}" disabled="{{ c.dis }}" onClick="{{ c.pick }}"><span class="n">{{ c.n }}</span><sc-if value="{{ c.bz }}"><span class="bz"><i></i><sc-if value="{{ c.bz2 }}"><i></i></sc-if><sc-if value="{{ c.bz3 }}"><i></i></sc-if></span></sc-if></button></sc-for></div></sc-if>
+</div><div class="tp">
+ <label class="tbd {{ tTbdCls }}" onClick="{{ tTbdToggle }}"><span class="tsw"></span>Time not fixed yet</label>
+ <div class="{{ tTimeCls }}" style="display:flex;flex-direction:column;gap:10px">
+  <div class="tl">Start time<small>{{ tDayNote }}</small></div>
+  <div class="tin {{ tInCls }}"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"></path></svg><input value="{{ tText }}" onChange="{{ tType }}" placeholder="6:30 am" aria-label="Start time"></div>
+  <div class="parts" role="group" aria-label="Part of day"><sc-for list="{{ tParts }}" as="p"><button type="button" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.n }}</button></sc-for></div>
+  <div class="slots" role="listbox" aria-label="Start times"><sc-for list="{{ tSlots }}" as="t"><button type="button" class="sl {{ t.cls }}" role="option" aria-selected="{{ t.on }}" title="{{ t.tip }}" onClick="{{ t.pick }}">{{ t.n }}</button></sc-for></div>
+  <div class="tl">Duration<small class="mono">{{ tEndNote }}</small></div>
+  <div class="durs"><sc-for list="{{ tDurs }}" as="d"><button type="button" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}">{{ d.n }}</button></sc-for></div>
+  <sc-if value="{{ tClash }}"><div class="clash"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M12 8v5M12 16h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"></path></svg><span>{{ tClashTxt }}</span></div></sc-if>
+ </div>
+</div></div>
+ <div class="pf"><span class="sum">{{ tSum }}</span><button type="button" class="b gh" onClick="{{ tClose }}">Cancel</button><button type="button" class="b pos" onClick="{{ tDone }}">Done</button></div>
+</div></sc-if></sc-if>
+   </div>
+   <p class="fh">{{ apiHint }}</p>
+  </div>
+  <div class="mdiff" style="max-width:520px;margin-top:14px">
+   <div class="{{ apiDateCard }}"><b>Date only</b>Field: calendar icon + weekday. Popover: quick picks + month. Picking a day closes it. Phone: one sheet, button “Use Sat, 12 Dec”.</div>
+   <div class="{{ apiTimeCard }}"><b>Date + time</b>Field: calendar + clock icon. Popover: month + time panel, closes on Done. Phone: 2-step sheet (1 Date · 2 Time), button “Next: pick time”.</div>
+  </div>
+ </div>
+ <div><sc-if value="{{ apiDate }}"><div class="code"><span class="c">// Enquiry follow-up, due date, birthday…</span>
+<span class="hl"><span class="t">&lt;DatePicker</span></span>
+  <span class="a">value</span>=<span class="v">{eventDate}</span>
+  <span class="a">onChange</span>=<span class="v">{setEventDate}</span>
+  <span class="a">markedDays</span>=<span class="v">{bookingsByDay}</span>
+  <span class="a">minDate</span>=<span class="v">"today"</span>
+<span class="t">/&gt;</span>
+
+<span class="c">// value → "2026-12-12"</span></div></sc-if><sc-if value="{{ apiTime }}"><div class="code"><span class="c">// Shoot / appointment slot</span>
+<span class="hl"><span class="t">&lt;DateTimePicker</span></span>
+  <span class="a">value</span>=<span class="v">{shoot}</span>
+  <span class="a">onChange</span>=<span class="v">{setShoot}</span>
+  <span class="a">markedDays</span>=<span class="v">{bookingsByDay}</span>
+  <span class="a">timeStep</span>=<span class="v">{30}</span>
+  <span class="a">durations</span>=<span class="v">{[60, 120, 240, 360, "fullDay"]}</span>
+  <span class="a">allowTimeTbc</span>
+  <span class="a">busySlots</span>=<span class="v">{shootsByDay}</span>
+<span class="t">/&gt;</span>
+
+<span class="c">// value → { date: "2026-12-12", start: "18:30",</span>
+<span class="c">//           end: "22:30", timeTbc: false }</span></div></sc-if></div>
+</div><table class="props"><thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>What it does · shared unless tagged</th></tr></thead><tbody><tr class=""><td>value</td><td class="ty">string · DateTimeValue</td><td class="df">—</td><td>DatePicker: ISO date. DateTimePicker: { date, start, end, timeTbc }</td></tr><tr class=""><td>onChange</td><td class="ty">(value) =&gt; void</td><td class="df">—</td><td>DatePicker: on pick or valid typing. DateTimePicker: on Done</td></tr><tr class=""><td>mode</td><td class="ty">"single" | "range"</td><td class="df">"single"</td><td>DatePicker only. Range shows range presets and Apply</td></tr><tr class=""><td>markedDays</td><td class="ty">Record&lt;date, number&gt;</td><td class="df">{}</td><td>Dots under days; ≥ fullAt shows amber</td></tr><tr class=""><td>minDate / maxDate</td><td class="ty">date | "today"</td><td class="df">—</td><td>Days outside are disabled</td></tr><tr class=""><td>presets</td><td class="ty">Preset[] | false</td><td class="df">built-in</td><td>Quick picks (single) or ranges (range); false hides the column</td></tr><tr class=""><td>weekStartsOn</td><td class="ty">0 | 1</td><td class="df">0 (Sun)</td><td>First column of the calendar</td></tr><tr class=""><td>fiscalYearStart</td><td class="ty">month 1–12</td><td class="df">4 (Apr)</td><td>Used by “This FY / Last FY”</td></tr><tr class="tm"><td>timeStep</td><td class="ty">15 | 30 | 60</td><td class="df">30</td><td>Minutes between slots</td></tr><tr class="tm"><td>durations</td><td class="ty">(number | "fullDay")[]</td><td class="df">[60…360, fullDay]</td><td>Duration chips; [] hides them (start time only)</td></tr><tr class="tm"><td>allowTimeTbc</td><td class="ty">boolean</td><td class="df">false</td><td>Shows “Time not fixed yet” switch</td></tr><tr class="tm"><td>busySlots</td><td class="ty">Record&lt;date, Slot[]&gt;</td><td class="df">{}</td><td>Striped slots + clash note; never blocks</td></tr><tr class=""><td>label / error / disabled</td><td class="ty">string / string / boolean</td><td class="df">—</td><td>Same field shell as every input</td></tr></tbody></table></section>
+ <section class="sec glass" style="position:relative;z-index:2"><div class="sech"><h2>Try it</h2><p>Type “next sat”, “14 feb” or “25/12”. Click the month name to jump months. Pick a range for reports.</p></div><div class="stage">
+ <div class="f"><label class="fl" for="ev">Event date <span class="req">*</span></label>
+  <div class="anchor">
+   <div class="dt {{ sCls }}"><span class="ci"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg></span><input id="ev" value="{{ sText }}" onChange="{{ sType }}" placeholder="e.g. 14 Feb 2027 or “next sat”" aria-invalid="{{ sBad }}" autocomplete="off">
+    <sc-if value="{{ sHasWd }}"><span class="wd">{{ sWd }}</span></sc-if>
+    <sc-if value="{{ sHasVal }}"><button type="button" class="clr" aria-label="Clear date" onClick="{{ sClear }}"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M7 7l10 10M17 7 7 17"></path></svg></button></sc-if>
+    <button type="button" class="tg" aria-label="Open calendar" aria-expanded="{{ sOpen }}" onClick="{{ sToggle }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M8 10l4 4 4-4"></path></svg></button></div>
+   <sc-if value="{{ sOpen }}"><div class="pop" role="dialog" aria-label="Choose event date">
+ <div class="pre"><span class="pl">Quick pick</span><sc-for list="{{ sPresets }}" as="p"><button type="button" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.n }}<small>{{ p.d }}</small></button></sc-for></div>
+ <div class="cal">
+ <div class="ch"><button type="button" class="ttl" aria-expanded="{{ sMonthsOpen }}" onClick="{{ sToggleMonths }}">{{ sTitle }}<span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M8 10l4 4 4-4"></path></svg></span></button>
+  <button type="button" class="nav" aria-label="Previous month" onClick="{{ sPrev }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 6l-6 6 6 6"></path></svg></button><button type="button" class="nav" aria-label="Next month" onClick="{{ sNext }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 6l6 6-6 6"></path></svg></button></div>
+ <sc-if value="{{ sMonthsOpen }}"><div class="yr"><button type="button" class="nav" aria-label="Previous year" onClick="{{ sPrevY }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 6l-6 6 6 6"></path></svg></button><span class="mono">{{ sYear }}</span><button type="button" class="nav" aria-label="Next year" onClick="{{ sNextY }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 6l6 6-6 6"></path></svg></button></div>
+  <div class="mg"><sc-for list="{{ sMonths }}" as="m"><button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">{{ m.n }}</button></sc-for></div></sc-if>
+ <sc-if value="{{ sDaysOpen }}"><div class="wk"><span class="we">SU</span><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span class="we">SA</span></div><div class="grid" role="grid"><sc-for list="{{ sDays }}" as="c"><button type="button" class="d {{ c.cls }}" aria-label="{{ c.aria }}" aria-pressed="{{ c.on }}" disabled="{{ c.dis }}" onClick="{{ c.pick }}"><span class="n">{{ c.n }}</span><sc-if value="{{ c.bz }}"><span class="bz"><i></i><sc-if value="{{ c.bz2 }}"><i></i></sc-if><sc-if value="{{ c.bz3 }}"><i></i></sc-if></span></sc-if></button></sc-for></div><div class="info {{ sInfoCls }}"><span class="dot"></span><span>{{ sInfo }}</span></div>
+<div class="leg"><span><i></i>1 booking</span><span><i></i><i></i>2+</span><span><i style="background:#B7791F"></i>Full day</span></div></sc-if>
+</div>
+</div></sc-if>
+  </div>
+  <sc-if value="{{ sBad }}"><p class="fe"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M12 8v5M12 16h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"></path></svg>Try “14 Feb 2027”, “14/02/27” or “next saturday”.</p></sc-if>
+  <sc-if value="{{ sOk }}"><p class="fh">Type it or pick it. Dots show days you already have shoots.</p></sc-if>
+ </div>
+ <div class="f"><span class="fl">Report period</span>
+  <div class="anchor">
+   <div class="dt {{ rCls }}" onClick="{{ rToggle }}" style="cursor:pointer"><span class="ci"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg></span><span style="flex:1" class="mono">{{ rLabel }}</span><span class="wd">{{ rNights }}</span><button type="button" class="tg" aria-label="Open range" aria-expanded="{{ rOpen }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M8 10l4 4 4-4"></path></svg></button></div>
+   <sc-if value="{{ rOpen }}"><div class="pop" role="dialog" aria-label="Choose date range" style="flex-direction:column">
+ <div style="display:flex"><div class="pre"><span class="pl">Ranges</span><sc-for list="{{ rPresets }}" as="p"><button type="button" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.n }}</button></sc-for></div>
+ <div class="cal">
+ <div class="ch"><button type="button" class="ttl" aria-expanded="{{ rMonthsOpen }}" onClick="{{ rToggleMonths }}">{{ rTitle }}<span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M8 10l4 4 4-4"></path></svg></span></button>
+  <button type="button" class="nav" aria-label="Previous month" onClick="{{ rPrev }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 6l-6 6 6 6"></path></svg></button><button type="button" class="nav" aria-label="Next month" onClick="{{ rNext }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 6l6 6-6 6"></path></svg></button></div>
+ <sc-if value="{{ rMonthsOpen }}"><div class="yr"><button type="button" class="nav" aria-label="Previous year" onClick="{{ rPrevY }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 6l-6 6 6 6"></path></svg></button><span class="mono">{{ rYear }}</span><button type="button" class="nav" aria-label="Next year" onClick="{{ rNextY }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 6l6 6-6 6"></path></svg></button></div>
+  <div class="mg"><sc-for list="{{ rMonths }}" as="m"><button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">{{ m.n }}</button></sc-for></div></sc-if>
+ <sc-if value="{{ rDaysOpen }}"><div class="wk"><span class="we">SU</span><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span class="we">SA</span></div><div class="grid" role="grid"><sc-for list="{{ rDays }}" as="c"><button type="button" class="d {{ c.cls }}" aria-label="{{ c.aria }}" aria-pressed="{{ c.on }}" disabled="{{ c.dis }}" onClick="{{ c.pick }}"><span class="n">{{ c.n }}</span><sc-if value="{{ c.bz }}"><span class="bz"><i></i><sc-if value="{{ c.bz2 }}"><i></i></sc-if><sc-if value="{{ c.bz3 }}"><i></i></sc-if></span></sc-if></button></sc-for></div></sc-if>
+</div></div>
+ <div class="pf"><span class="sum">{{ rSum }}</span><button type="button" class="b gh" onClick="{{ rClear }}">Clear</button><button type="button" class="b pos" onClick="{{ rApply }}">Apply</button></div>
+</div></sc-if>
+  </div>
+  <p class="fh">Revenue, salary and exports. Indian financial year (Apr–Mar) built in.</p>
+ </div>
+</div></section>
+ <section class="sec glass" style="position:relative;z-index:1"><div class="sech"><h2>Date &amp; time</h2><p>For shoots and appointments. Pick a day, then a start time and duration — or mark the time as not fixed yet.</p></div><div class="dtt">
+ <div class="f"><span class="fl">Shoot date &amp; time <span class="req">*</span></span>
+  <div class="anchor">
+   <div class="dt {{ tCls }}" onClick="{{ tToggle }}" style="cursor:pointer"><span class="ci2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg><span class="pl">+</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"></path></svg></span><span style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ tLabel }}</span><button type="button" class="tg" aria-label="Open date and time" aria-expanded="{{ tOpen }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M8 10l4 4 4-4"></path></svg></button></div>
+   <sc-if value="{{ tOpen }}"><div class="pop" role="dialog" aria-label="Choose date and time" style="flex-direction:column">
+ <div style="display:flex"><div class="cal">
+ <div class="ch"><button type="button" class="ttl" aria-expanded="{{ tMonthsOpen }}" onClick="{{ tToggleMonths }}">{{ tTitle }}<span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M8 10l4 4 4-4"></path></svg></span></button>
+  <button type="button" class="nav" aria-label="Previous month" onClick="{{ tPrev }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 6l-6 6 6 6"></path></svg></button><button type="button" class="nav" aria-label="Next month" onClick="{{ tNext }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 6l6 6-6 6"></path></svg></button></div>
+ <sc-if value="{{ tMonthsOpen }}"><div class="yr"><button type="button" class="nav" aria-label="Previous year" onClick="{{ tPrevY }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 6l-6 6 6 6"></path></svg></button><span class="mono">{{ tYear }}</span><button type="button" class="nav" aria-label="Next year" onClick="{{ tNextY }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 6l6 6-6 6"></path></svg></button></div>
+  <div class="mg"><sc-for list="{{ tMonths }}" as="m"><button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">{{ m.n }}</button></sc-for></div></sc-if>
+ <sc-if value="{{ tDaysOpen }}"><div class="wk"><span class="we">SU</span><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span class="we">SA</span></div><div class="grid" role="grid"><sc-for list="{{ tDays }}" as="c"><button type="button" class="d {{ c.cls }}" aria-label="{{ c.aria }}" aria-pressed="{{ c.on }}" disabled="{{ c.dis }}" onClick="{{ c.pick }}"><span class="n">{{ c.n }}</span><sc-if value="{{ c.bz }}"><span class="bz"><i></i><sc-if value="{{ c.bz2 }}"><i></i></sc-if><sc-if value="{{ c.bz3 }}"><i></i></sc-if></span></sc-if></button></sc-for></div></sc-if>
+</div><div class="tp">
+ <label class="tbd {{ tTbdCls }}" onClick="{{ tTbdToggle }}"><span class="tsw"></span>Time not fixed yet</label>
+ <div class="{{ tTimeCls }}" style="display:flex;flex-direction:column;gap:10px">
+  <div class="tl">Start time<small>{{ tDayNote }}</small></div>
+  <div class="tin {{ tInCls }}"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"></path></svg><input value="{{ tText }}" onChange="{{ tType }}" placeholder="6:30 am" aria-label="Start time"></div>
+  <div class="parts" role="group" aria-label="Part of day"><sc-for list="{{ tParts }}" as="p"><button type="button" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.n }}</button></sc-for></div>
+  <div class="slots" role="listbox" aria-label="Start times"><sc-for list="{{ tSlots }}" as="t"><button type="button" class="sl {{ t.cls }}" role="option" aria-selected="{{ t.on }}" title="{{ t.tip }}" onClick="{{ t.pick }}">{{ t.n }}</button></sc-for></div>
+  <div class="tl">Duration<small class="mono">{{ tEndNote }}</small></div>
+  <div class="durs"><sc-for list="{{ tDurs }}" as="d"><button type="button" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}">{{ d.n }}</button></sc-for></div>
+  <sc-if value="{{ tClash }}"><div class="clash"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M12 8v5M12 16h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"></path></svg><span>{{ tClashTxt }}</span></div></sc-if>
+ </div>
+</div></div>
+ <div class="pf"><span class="sum">{{ tSum }}</span><button type="button" class="b gh" onClick="{{ tClose }}">Cancel</button><button type="button" class="b pos" onClick="{{ tDone }}">Done</button></div>
+</div></sc-if>
+  </div>
+  <p class="fh">One field, one popover: day on the left, time on the right. Busy slots are striped.</p>
+ </div>
+ <div class="sumcard" style="max-width:420px;justify-self:end">
+  <div class="cap" style="margin:0">Saved on the booking</div>
+  <div class="big">{{ tBig }}</div>
+  <div class="row mono">{{ tRange }}</div>
+  <div class="cap" style="margin:6px 0 0">Already that day</div>
+  <div class="agenda"><sc-for list="{{ tAgenda }}" as="a"><div><i></i><span class="mono">{{ a.t }}</span><span>{{ a.n }}</span></div></sc-for><sc-if value="{{ tFree }}"><div><i style="background:#1E7B4C"></i><span>No other shoots — the day is yours.</span></div></sc-if></div>
+ </div>
+</div></section>
+ <section class="sec glass"><div class="sech"><h2>States</h2><p>Same shell as every other field.</p></div><div class="g5">
+ <div class="st"><div class="cap">Empty</div><div class="dt "><span class="ci"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg></span><input value="" placeholder="Pick a date" aria-label="Date"><button type="button" class="tg" aria-label="Open"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M8 10l4 4 4-4"></path></svg></button></div></div>
+ <div class="st"><div class="cap">Focus</div><div class="dt is-f"><span class="ci"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg></span><input value="14 Feb" placeholder="" aria-label="Date"><button type="button" class="tg" aria-label="Open"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M8 10l4 4 4-4"></path></svg></button></div></div>
+ <div class="st"><div class="cap">Filled</div><div class="dt "><span class="ci"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg></span><input value="14 Feb 2027" placeholder="Pick a date" aria-label="Date"><span class="wd">Sun</span><button type="button" class="tg" aria-label="Open"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M8 10l4 4 4-4"></path></svg></button></div></div>
+ <div class="st"><div class="cap">Error</div><div class="dt is-e"><span class="ci"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg></span><input value="31 Feb 2027" placeholder="Pick a date" aria-label="Date"><button type="button" class="tg" aria-label="Open"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M8 10l4 4 4-4"></path></svg></button></div><p class="fe"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M12 8v5M12 16h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"></path></svg>February has 28 days in 2027.</p></div>
+ <div class="st"><div class="cap">Disabled</div><div class="dt is-d"><span class="ci"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg></span><input value="14 Feb 2027" placeholder="Pick a date" aria-label="Date" disabled=""><span class="wd">Sun</span><button type="button" class="tg" aria-label="Open"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M8 10l4 4 4-4"></path></svg></button></div></div>
+</div></section>
+ <section class="sec glass"><div class="sech"><h2>Mobile</h2><p>Two components: DatePicker (date only) and DateTimePicker (date + time).</p></div><div style="padding:20px 24px 24px">
+ <div class="mgrid">
+  <div class="mcol"><div class="mhead"><span class="ctag">&lt;DatePicker&gt;</span><b>Date only</b><span>One sheet · picking a day is enough</span></div>
+   <div class="phone"><div class="scr"><div class="dim"></div><div class="sheet"><div class="gr"></div>
+    <div style="display:flex;align-items:center;margin-bottom:10px"><b style="flex:1;font-size:16px">Event date</b><span style="font-size:12.5px;color:#5B6766">Sat</span></div>
+    <div class="chips"><span>Today</span><span>Tomorrow</span><span class="on">Sat 12 Dec</span><span>Next week</span></div>
+    <div class="ch" style="margin-bottom:6px"><b style="flex:1;font-size:15px">December 2026</b><span class="nav"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 6l-6 6 6 6"></path></svg></span><span class="nav"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 6l6 6-6 6"></path></svg></span></div>
+    <div class="wk"><span class="we">SU</span><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span class="we">SA</span></div><div class="grid"><button type="button" class="d out we"><span class="n">29</span></button><button type="button" class="d out"><span class="n">30</span></button><button type="button" class="d "><span class="n">1</span></button><button type="button" class="d "><span class="n">2</span></button><button type="button" class="d "><span class="n">3</span></button><button type="button" class="d "><span class="n">4</span></button><button type="button" class="d we"><span class="n">5</span><span class="bz"><i></i></span></button><button type="button" class="d we"><span class="n">6</span></button><button type="button" class="d "><span class="n">7</span></button><button type="button" class="d "><span class="n">8</span></button><button type="button" class="d "><span class="n">9</span></button><button type="button" class="d "><span class="n">10</span></button><button type="button" class="d "><span class="n">11</span></button><button type="button" class="d we sel"><span class="n">12</span><span class="bz"><i></i><i></i></span></button><button type="button" class="d we full"><span class="n">13</span><span class="bz"><i></i><i></i><i></i></span></button><button type="button" class="d "><span class="n">14</span></button><button type="button" class="d "><span class="n">15</span></button><button type="button" class="d "><span class="n">16</span></button><button type="button" class="d "><span class="n">17</span></button><button type="button" class="d "><span class="n">18</span></button><button type="button" class="d we"><span class="n">19</span><span class="bz"><i></i></span></button><button type="button" class="d we"><span class="n">20</span></button><button type="button" class="d "><span class="n">21</span></button><button type="button" class="d "><span class="n">22</span></button><button type="button" class="d "><span class="n">23</span></button><button type="button" class="d "><span class="n">24</span></button><button type="button" class="d "><span class="n">25</span><span class="bz"><i></i><i></i></span></button><button type="button" class="d we"><span class="n">26</span><span class="bz"><i></i></span></button><button type="button" class="d we"><span class="n">27</span></button><button type="button" class="d "><span class="n">28</span></button><button type="button" class="d "><span class="n">29</span></button><button type="button" class="d "><span class="n">30</span></button><button type="button" class="d "><span class="n">31</span></button><button type="button" class="d out"><span class="n">1</span></button><button type="button" class="d out we"><span class="n">2</span></button></div>
+    <button type="button" class="b pos">Use Sat, 12 Dec 2026</button></div></div></div></div>
+  <div class="mcol wide"><div class="mhead"><span class="ctag">&lt;DateTimePicker&gt;</span><b>Date + time</b><span>Two steps on one sheet · 1 Date → 2 Time</span></div>
+   <div style="display:flex;gap:20px;justify-content:center;align-items:flex-start">
+    <div class="phone"><div class="scr"><div class="dim"></div><div class="sheet"><div class="gr"></div>
+     <div class="sth" role="tablist" aria-label="Date and time steps"><button type="button" role="tab" aria-selected="true" class="on"><span class="k">1</span><span><b>Date</b><small>Sat 12 Dec</small></span></button><button type="button" role="tab" aria-selected="false" class="todo"><span class="k">2</span><span><b>Time</b><small>Not set</small></span></button></div>
+     <div class="chips"><span>Today</span><span>Tomorrow</span><span class="on">Sat 12 Dec</span><span>Next week</span></div>
+     <div class="ch" style="margin-bottom:6px"><b style="flex:1;font-size:15px">December 2026</b><span class="nav"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 6l-6 6 6 6"></path></svg></span><span class="nav"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 6l6 6-6 6"></path></svg></span></div>
+     <div class="wk"><span class="we">SU</span><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span class="we">SA</span></div><div class="grid"><button type="button" class="d out we"><span class="n">29</span></button><button type="button" class="d out"><span class="n">30</span></button><button type="button" class="d "><span class="n">1</span></button><button type="button" class="d "><span class="n">2</span></button><button type="button" class="d "><span class="n">3</span></button><button type="button" class="d "><span class="n">4</span></button><button type="button" class="d we"><span class="n">5</span><span class="bz"><i></i></span></button><button type="button" class="d we"><span class="n">6</span></button><button type="button" class="d "><span class="n">7</span></button><button type="button" class="d "><span class="n">8</span></button><button type="button" class="d "><span class="n">9</span></button><button type="button" class="d "><span class="n">10</span></button><button type="button" class="d "><span class="n">11</span></button><button type="button" class="d we sel"><span class="n">12</span><span class="bz"><i></i><i></i></span></button><button type="button" class="d we full"><span class="n">13</span><span class="bz"><i></i><i></i><i></i></span></button><button type="button" class="d "><span class="n">14</span></button><button type="button" class="d "><span class="n">15</span></button><button type="button" class="d "><span class="n">16</span></button><button type="button" class="d "><span class="n">17</span></button><button type="button" class="d "><span class="n">18</span></button><button type="button" class="d we"><span class="n">19</span><span class="bz"><i></i></span></button><button type="button" class="d we"><span class="n">20</span></button><button type="button" class="d "><span class="n">21</span></button><button type="button" class="d "><span class="n">22</span></button><button type="button" class="d "><span class="n">23</span></button><button type="button" class="d "><span class="n">24</span></button><button type="button" class="d "><span class="n">25</span><span class="bz"><i></i><i></i></span></button><button type="button" class="d we"><span class="n">26</span><span class="bz"><i></i></span></button><button type="button" class="d we"><span class="n">27</span></button><button type="button" class="d "><span class="n">28</span></button><button type="button" class="d "><span class="n">29</span></button><button type="button" class="d "><span class="n">30</span></button><button type="button" class="d "><span class="n">31</span></button><button type="button" class="d out"><span class="n">1</span></button><button type="button" class="d out we"><span class="n">2</span></button></div>
+     <button type="button" class="b pos">Next: pick time <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M9 6l6 6-6 6"></path></svg></button></div></div></div>
+    <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+    <div class="phone"><div class="scr"><div class="dim"></div><div class="sheet"><div class="gr"></div>
+ <div class="sth" role="tablist" aria-label="Date and time steps"><button type="button" role="tab" aria-selected="false" class="done"><span class="k"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span><b>Date</b><small>Sat 12 Dec</small></span></button><button type="button" role="tab" aria-selected="true" class="on"><span class="k">2</span><span><b>Time</b><small>6:30 PM</small></span></button></div>
+ <div class="parts" style="margin-bottom:6px"><button type="button">Morning</button><button type="button" aria-pressed="false">Afternoon</button><button type="button" aria-pressed="true">Evening</button></div>
+ <div class="wheel"><div><span>4</span><span class="n">5</span><span class="c">6</span><span class="n">7</span><span>8</span></div><div><span>00</span><span class="n">15</span><span class="c">30</span><span class="n">45</span><span>00</span></div><div><span></span><span class="n">AM</span><span class="c">PM</span><span></span><span></span></div></div>
+ <div class="durs" style="margin:6px 0 8px"><button type="button">2 h</button><button type="button" aria-pressed="true">4 h</button><button type="button">6 h</button><button type="button">Full day</button></div>
+ <div class="clash" style="margin-bottom:2px"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M12 8v5M12 16h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"></path></svg><span>Overlaps Reception · 4:00–8:00 PM. Assign a second crew.</span></div>
+ <button type="button" class="b pos">Sat 12 Dec · 6:30 – 10:30 PM</button></div></div></div>
+   </div></div>
+ </div>
+ <p class="note" style="font-size:13.5px;color:#43504F;max-width:900px;margin-top:18px">Both open as a bottom sheet with quick-pick chips and 36px day cells. <b>DatePicker</b> finishes in one step and its button repeats the date. <b>DateTimePicker</b> shows the 1 Date · 2 Time header from the start, so people know a time step follows; step 2 uses a scroll wheel, duration chips and the clash note. Swipe sideways to change month.</p>
+</div></section>
+ <section class="sec glass"><div class="sech"><h2>Rules</h2><p>What makes it feel effortless.</p></div><div class="rules"><div class="rule"><h4>Type or tap</h4><p>People who know the date type it (“14 feb”, “next sat”, “14/2/27”). Everyone else taps. Both always work.</p></div><div class="rule"><h4>Show the weekday</h4><p>Weddings hinge on the day. The field shows “Sun” next to the date, and the footer reads it in full.</p></div><div class="rule"><h4>Show what’s busy</h4><p>Dots under a day = shoots already booked; amber = full. Pick a busy day and the footer says how many.</p></div><div class="rule"><h4>Indian format</h4><p>DD MMM YYYY everywhere (14 Feb 2027). Week starts Sunday. Financial year Apr–Mar in range presets.</p></div></div></section>
+ <section class="sec glass"><div class="sech"><h2>Tokens</h2><p>CSS only. Date maths in a tiny helper — no date-picker library.</p></div><table class="tok"><tr><td>Field</td><td class="mono">38 tall · radius 12 · white .92 · focus teal + 3px #CFE5E4 · weekday 12.5 muted</td></tr><tr><td>Popover</td><td class="mono">radius 20 · glass .9 + blur 24 · enters 200 ms drop + scale .97 · presets column 150</td></tr><tr><td>Day cell</td><td class="mono">36 × 36 pill · hover teal 9% · today 1.5px ring · selected glossy teal + pop 260 ms</td></tr><tr><td>Range</td><td class="mono">band #CFE5E4 75% · ends glossy teal · rounded at week edges</td></tr><tr><td>Busy dots</td><td class="mono">4px · teal = booked, amber = full · max 3</td></tr><tr><td>Keyboard</td><td class="mono">←→↑↓ move a day/week · PgUp/PgDn month · Home/End week · Enter pick · Esc close</td></tr><tr><td>Mobile</td><td class="mono">bottom sheet radius 24 · chips 30 · cells 36 · confirm 44 full width</td></tr></table></section>
+</div>
+</template>
+<div id="dc-note" role="status" hidden>Links to other screens aren’t part of this export.</div>
+<script id="dc-logic" type="text/plain">
+const TODAY = new Date(2026, 10, 26);
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const WDL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const key = (d) => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+const same = (a, b) => a && b && key(a) === key(b);
+const add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const fmt = (d) => d ? d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear() : '';
+const fmtS = (d) => d.getDate() + ' ' + MON[d.getMonth()];
+// shoots already booked (count); 3 = full day
+const BUSY = { '2026-11-28': 1, '2026-11-29': 2, '2026-12-5': 1, '2026-12-12': 2, '2026-12-13': 3, '2026-12-19': 1, '2026-12-25': 2, '2026-12-26': 1, '2027-1-14': 3, '2027-1-15': 1, '2027-2-14': 2 };
+const nextDow = (dow, from, skip) => { let d = add(from, 1); while (d.getDay() !== dow) d = add(d, 1); return skip ? add(d, 7) : d; };
+function parse(txt) {
+  const t = (txt || '').trim().toLowerCase().replace(/,/g, ' ').replace(/\s+/g, ' ');
+  if (!t) return { empty: true };
+  if (t === 'today') return { d: TODAY };
+  if (t === 'tomorrow' || t === 'tmrw') return { d: add(TODAY, 1) };
+  const days = ['sun','mon','tue','wed','thu','fri','sat'];
+  let m = t.match(/^(next |this )?(sun|mon|tue|wed|thu|fri|sat)[a-z]*$/);
+  if (m) return { d: nextDow(days.indexOf(m[2]), TODAY, m[1] === 'next ' && false) };
+  m = t.match(/^in (\d+) (day|days|week|weeks|month|months)$/);
+  if (m) { const n = +m[1]; if (m[2][0] === 'd') return { d: add(TODAY, n) }; if (m[2][0] === 'w') return { d: add(TODAY, 7 * n) }; return { d: new Date(TODAY.getFullYear(), TODAY.getMonth() + n, TODAY.getDate()) }; }
+  let dd, mm, yy;
+  m = t.match(/^(\d{1,2})[\/\-. ](\d{1,2})(?:[\/\-. ](\d{2,4}))?$/);
+  if (m) { dd = +m[1]; mm = +m[2] - 1; yy = m[3]; }
+  else { m = t.match(/^(\d{1,2}) ?([a-z]{3,9})(?: (\d{2,4}))?$/) || t.match(/^([a-z]{3,9}) (\d{1,2})(?: (\d{2,4}))?$/);
+    if (!m) return { bad: true };
+    const a = isNaN(+m[1]) ? [m[2], m[1], m[3]] : [m[1], m[2], m[3]];
+    dd = +a[0]; mm = MON.map(x => x.toLowerCase()).indexOf(a[1].slice(0, 3)); yy = a[2]; if (mm < 0) return { bad: true }; }
+  let y = yy ? (+yy < 100 ? 2000 + +yy : +yy) : TODAY.getFullYear();
+  let d = new Date(y, mm, dd);
+  if (d.getMonth() !== mm || d.getDate() !== dd) return { bad: true };
+  if (!yy && d < TODAY) d = new Date(y + 1, mm, dd);
+  return { d };
+}
+function monthCells(vy, vm, opt) {
+  const first = new Date(vy, vm, 1), start = add(first, -first.getDay());
+  const out = [];
+  for (let i = 0; i < 42; i++) {
+    const d = add(start, i), inM = d.getMonth() === vm;
+    if (i >= 35 && !inM && out.length && i % 7 === 0) break;
+    const b = BUSY[key(d)] || 0, cls = [];
+    if (!inM) cls.push('out');
+    if (d.getDay() === 0 || d.getDay() === 6) cls.push('we');
+    if (same(d, TODAY)) cls.push('today');
+    if (b >= 3) cls.push('full');
+    cls.push('c' + d.getDay());
+    const extra = opt.cls(d); if (extra) cls.push(extra);
+    const past = opt.blockPast && d < TODAY;
+    if (past) cls.push('past');
+    out.push({ n: d.getDate(), cls: cls.join(' '), on: !!extra && extra !== 'inr', dis: past,
+      aria: WDL[d.getDay()] + ' ' + fmt(d) + (b ? ', ' + (b >= 3 ? 'full' : b + ' booking' + (b > 1 ? 's' : '')) : ''),
+      bz: inM && b > 0, bz2: inM && b > 1, bz3: inM && b > 2, pick: () => { if (!past) opt.pick(d); }, hov: () => opt.hov && opt.hov(d) });
+  }
+  return out;
+}
+
+const BUSYT = { '2026-12-12': [[360, 600, 'Wedding · Priya & Arun'], [960, 1200, 'Reception · Kavin']], '2026-12-13': [[300, 720, 'Muhurtham · Divya'], [780, 1020, 'Lunch party · Meena'], [1080, 1320, 'Sangeet · Divya']], '2026-12-5': [[1020, 1260, 'Birthday · Arun Kumar']], '2026-12-19': [[420, 660, 'Engagement · Surya']], '2026-12-25': [[540, 780, 'Family shoot'], [960, 1140, 'Christmas party']], '2026-12-26': [[600, 840, 'Baby shower']] };
+const hm = (m) => { const h = Math.floor(m / 60) % 24, mi = m % 60, ap = h < 12 ? 'AM' : 'PM', h12 = h % 12 === 0 ? 12 : h % 12; return h12 + ':' + String(mi).padStart(2, '0') + ' ' + ap; };
+const hmS = (m) => { const h = Math.floor(m / 60) % 24, mi = m % 60, h12 = h % 12 === 0 ? 12 : h % 12; return h12 + ':' + String(mi).padStart(2, '0'); };
+function parseTime(t) {
+  t = (t || '').trim().toLowerCase().replace(/\s+/g, '').replace('.', ':');
+  if (!t) return { empty: true };
+  const m = t.match(/^(\d{1,2})(?::(\d{2}))?(am|pm|a|p)?$/);
+  if (!m) return { bad: true };
+  let h = +m[1], mi = m[2] ? +m[2] : 0; const ap = m[3];
+  if (mi > 59 || h > 23) return { bad: true };
+  if (ap) { if (h > 12 || h === 0) return { bad: true }; if (ap[0] === 'p' && h < 12) h += 12; if (ap[0] === 'a' && h === 12) h = 0; }
+  else if (h < 5) h += 12;
+  return { m: h * 60 + mi };
+}
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const sel = s.sel !== undefined ? s.sel : new Date(2026, 11, 12);
+    const sView = s.sView || [sel ? sel.getFullYear() : TODAY.getFullYear(), sel ? sel.getMonth() : TODAY.getMonth()];
+    const sText = s.sText !== undefined ? s.sText : fmt(sel);
+    const sBad = !!s.sBad;
+    const choose = (d) => this.setState({ sel: d, sText: fmt(d), sBad: false, sView: [d.getFullYear(), d.getMonth()], sOpen: false, sMonths: false });
+    const b = sel ? (BUSY[key(sel)] || 0) : 0;
+    const PRE = [['Today', TODAY], ['Tomorrow', add(TODAY, 1)], ['This Saturday', nextDow(6, TODAY)], ['This Sunday', nextDow(0, TODAY)], ['In 1 week', add(TODAY, 7)], ['In 1 month', new Date(2026, 11, 26)], ['In 3 months', new Date(2027, 1, 26)]];
+    const sMonthsOpen = !!s.sMonths;
+    // ---------- range ----------
+    const rs = s.rs !== undefined ? s.rs : new Date(2026, 10, 1), re = s.re !== undefined ? s.re : new Date(2026, 10, 30);
+    const rView = s.rView || [rs ? rs.getFullYear() : TODAY.getFullYear(), rs ? rs.getMonth() : TODAY.getMonth()];
+    const hovEnd = rs && !re && s.rHov ? s.rHov : re;
+    const lo = rs && hovEnd && hovEnd < rs ? hovEnd : rs, hi = rs && hovEnd && hovEnd < rs ? rs : hovEnd;
+    const rCls = (d) => { if (!lo) return ''; if (hi && same(d, lo) && same(d, hi)) return 'rs re'; if (same(d, lo)) return 'rs'; if (hi && same(d, hi)) return 're'; if (hi && d > lo && d < hi) return 'inr'; return ''; };
+    const fy = TODAY.getMonth() >= 3 ? TODAY.getFullYear() : TODAY.getFullYear() - 1;
+    const RP = [['This month', new Date(2026, 10, 1), new Date(2026, 10, 30)], ['Last month', new Date(2026, 9, 1), new Date(2026, 9, 31)], ['Last 30 days', add(TODAY, -29), TODAY],
+      ['This quarter', new Date(2026, 9, 1), new Date(2026, 11, 31)], ['This FY', new Date(fy, 3, 1), new Date(fy + 1, 2, 31)], ['Last FY', new Date(fy - 1, 3, 1), new Date(fy, 2, 31)]];
+    const nights = (a, z) => Math.round((z - a) / 864e5) + 1;
+    const rApplied = s.rApplied || [new Date(2026, 10, 1), new Date(2026, 10, 30)];
+    const rMonthsOpen = !!s.rMonths;
+    const mk = (p, view, setView, monthsOpen, setMonths) => ({
+      [p + 'Title']: MONL[view[1]] + ' ' + view[0], [p + 'Year']: view[0],
+      [p + 'Prev']: () => setView(view[1] === 0 ? [view[0] - 1, 11] : [view[0], view[1] - 1]),
+      [p + 'Next']: () => setView(view[1] === 11 ? [view[0] + 1, 0] : [view[0], view[1] + 1]),
+      [p + 'PrevY']: () => setView([view[0] - 1, view[1]]), [p + 'NextY']: () => setView([view[0] + 1, view[1]]),
+      [p + 'MonthsOpen']: monthsOpen, [p + 'DaysOpen']: !monthsOpen, [p + 'ToggleMonths']: () => setMonths(!monthsOpen),
+      [p + 'Months']: MON.map((n, i) => ({ n, on: i === view[1], pick: () => { setView([view[0], i]); setMonths(false); } })),
+    });
+
+    // ---------- date + time ----------
+    const tDate = s.tDate !== undefined ? s.tDate : new Date(2026, 11, 12);
+    const tStart = s.tStart !== undefined ? s.tStart : 1110;   // 6:30 PM
+    const tDur = s.tDur !== undefined ? s.tDur : 240;
+    const tTbd = !!s.tTbd;
+    const tView = s.tView || [tDate.getFullYear(), tDate.getMonth()];
+    const PARTS = [['Morning', 300, 720], ['Afternoon', 720, 1020], ['Evening', 1020, 1410]];
+    const partOf = (m) => m < 720 ? 0 : m < 1020 ? 1 : 2;
+    const tPart = s.tPart !== undefined ? s.tPart : partOf(tStart);
+    const busy = BUSYT[key(tDate)] || [];
+    const overl = (a, b) => busy.filter(([x, y]) => a < y && b > x);
+    const end = tStart + tDur;
+    const clash = tTbd ? [] : overl(tStart, end);
+    const tTextS = s.tText !== undefined ? s.tText : hm(tStart);
+    const tBadT = !!s.tBad;
+    const DURS = [['1 h', 60], ['2 h', 120], ['3 h', 180], ['4 h', 240], ['6 h', 360], ['Full day', 600]];
+    const tMonthsOpen = !!s.tMonths;
+    const slots = [];
+    for (let m = PARTS[tPart][1]; m < PARTS[tPart][2]; m += 30) {
+      const ob = overl(m, m + 30), on = m === tStart, inr = !on && m > tStart && m < end;
+      slots.push({ n: hmS(m), on, cls: on ? 'on' : inr ? 'inr' : ob.length ? 'busy' : '', tip: ob.length ? 'Booked: ' + ob[0][2] : hm(m), pick: () => this.setState({ tStart: m, tText: hm(m), tBad: false }) });
+    }
+    const label = (d, st, du, tbd) => WD[d.getDay()] + ', ' + fmt(d) + (tbd ? ' · time TBC' : ' · ' + hm(st) + ' – ' + hm(st + du));
+    const applied = s.tApplied || [new Date(2026, 11, 12), 1110, 240, false];
+    const aBusy = BUSYT[key(applied[0])] || [];
+    return {
+      // single
+
+
+      // API demo
+      apiTime: !!s.apiTime, apiDate: !s.apiTime,
+      apiSetDate: () => this.setState({ apiTime: false, apiOpen: false }), apiSetTime: () => this.setState({ apiTime: true, apiOpen: false }),
+      apiOpen: !!s.apiOpen, apiCls: s.apiOpen ? 'open' : '', apiToggle: () => this.setState({ apiOpen: !s.apiOpen, sOpen: false, rOpen: false, tOpen: false }),
+      apiLabel: s.apiTime ? 'Shoot date & time' : 'Event date',
+      apiDateLabel: sel ? fmt(sel) : 'Pick a date', apiWd: sel ? WD[sel.getDay()] : '',
+      apiTimeLabel: label(applied[0], applied[1], applied[2], applied[3]),
+      apiHint: s.apiTime ? 'Pick a day, then a start time and duration. Done saves both.' : 'Type it or pick it. Picking a day closes the calendar.',
+      apiMin: s.apiOpen ? (s.apiTime ? '860px' : '640px') : '0px',
+      apiDateCard: s.apiTime ? '' : 'on', apiTimeCard: s.apiTime ? 'on' : '',
+      // date + time
+      tOpen: !!s.tOpen, tCls: s.tOpen ? 'open' : '',
+      tToggle: () => this.setState({ tOpen: !s.tOpen, sOpen: false, rOpen: false, tMonths: false }), tClose: () => this.setState({ tOpen: false }),
+      tDone: () => { if (!tBadT) this.setState({ tApplied: [tDate, tStart, tDur, tTbd], tOpen: false }); },
+      tLabel: label(applied[0], applied[1], applied[2], applied[3]),
+      tBig: WDL[applied[0].getDay()] + ', ' + fmt(applied[0]),
+      tRange: applied[3] ? 'Time to be confirmed' : hm(applied[1]) + ' → ' + hm(applied[1] + applied[2]) + ' · ' + (applied[2] >= 600 ? 'full day' : applied[2] / 60 + ' h'),
+      tAgenda: aBusy.map(([a, b, n]) => ({ t: hm(a) + ' – ' + hm(b), n })), tFree: aBusy.length === 0,
+      tDays: monthCells(tView[0], tView[1], { cls: (d) => same(d, tDate) ? 'sel' : '', pick: (d) => this.setState({ tDate: d, tView: [d.getFullYear(), d.getMonth()] }), blockPast: true }),
+      ...mk('t', tView, (v) => this.setState({ tView: v }), tMonthsOpen, (o) => this.setState({ tMonths: o })),
+      tTbdCls: tTbd ? 'on' : '', tTbdToggle: () => this.setState({ tTbd: !tTbd }), tTimeCls: tTbd ? 'dis' : '',
+      tDayNote: busy.length ? busy.length + ' shoot' + (busy.length > 1 ? 's' : '') + ' that day' : 'Day is free',
+      tText: tTextS, tInCls: tBadT ? 'is-e' : '',
+      tType: (e) => { const v = e.target.value, r = parseTime(v); if (r.m !== undefined) this.setState({ tText: v, tStart: r.m, tBad: false, tPart: partOf(r.m) }); else this.setState({ tText: v, tBad: !!r.bad && v.length > 2 }); },
+      tParts: PARTS.map(([n], i) => ({ n, on: i === tPart, pick: () => this.setState({ tPart: i }) })),
+      tSlots: slots,
+      tDurs: DURS.map(([n, v]) => ({ n, on: v === tDur, pick: () => this.setState({ tDur: v }) })),
+      tEndNote: 'ends ' + hm(end),
+      tClash: clash.length > 0, tClashTxt: clash.length ? 'Overlaps ' + clash.map(c => c[2] + ' (' + hm(c[0]) + '–' + hm(c[1]) + ')').join(', ') + '. Book it anyway and assign another crew, or pick a free slot.' : '',
+      tSum: tTbd ? WD[tDate.getDay()] + ', ' + fmt(tDate) + ' · time to be confirmed' : WD[tDate.getDay()] + ', ' + fmt(tDate) + ' · ' + hm(tStart) + ' – ' + hm(end),
+      sOpen: !!s.sOpen, sToggle: () => this.setState({ sOpen: !s.sOpen, sMonths: false, rOpen: false }), sOpenFn: () => this.setState({ sOpen: true, rOpen: false }),
+      sText, sBad, sOk: !sBad, sCls: (sBad ? 'is-e' : '') + (s.sOpen ? ' open' : ''),
+      sHasVal: !!sText, sHasWd: !!sel && !sBad && !!sText, sWd: sel ? WD[sel.getDay()] : '',
+      sType: (e) => { const v = e.target.value, r = parse(v); if (r.d) this.setState({ sText: v, sel: r.d, sBad: false, sView: [r.d.getFullYear(), r.d.getMonth()] }); else this.setState({ sText: v, sBad: !!r.bad && v.length > 3, sel: r.empty ? null : sel }); },
+      sClear: () => this.setState({ sText: '', sel: null, sBad: false }),
+      sPresets: PRE.map(([n, d]) => ({ n, d: fmtS(d), on: same(d, sel), pick: () => choose(d) })),
+      sDays: monthCells(sView[0], sView[1], { cls: (d) => same(d, sel) ? 'sel' : '', pick: choose, blockPast: true }),
+      sInfo: sel ? WDL[sel.getDay()] + ', ' + fmt(sel) + ' · ' + (b >= 3 ? 'fully booked — 3 shoots already' : b ? b + ' shoot' + (b > 1 ? 's' : '') + ' already that day' : 'no shoots yet, you’re free') : 'Pick a day',
+      sInfoCls: !sel ? '' : b >= 3 ? 'full' : b ? '' : 'free',
+      ...mk('s', sView, (v) => this.setState({ sView: v }), sMonthsOpen, (o) => this.setState({ sMonths: o })),
+      // range
+      rOpen: !!s.rOpen, rToggle: () => this.setState({ rOpen: !s.rOpen, sOpen: false, rMonths: false }), rCls: s.rOpen ? 'open' : '',
+      rLabel: fmt(rApplied[0]) + '  →  ' + fmt(rApplied[1]), rNights: nights(rApplied[0], rApplied[1]) + ' days',
+      rPresets: RP.map(([n, a, z]) => ({ n, on: same(a, rs) && same(z, re), pick: () => this.setState({ rs: a, re: z, rView: [a.getFullYear(), a.getMonth()] }) })),
+      rDays: monthCells(rView[0], rView[1], { cls: rCls, pick: (d) => { if (!rs || re) this.setState({ rs: d, re: null, rHov: null }); else this.setState(d < rs ? { rs: d, re: rs } : { re: d }); }, hov: (d) => { if (rs && !re) this.setState({ rHov: d }); } }),
+      rSum: lo && hi ? fmt(lo) + ' → ' + fmt(hi) + ' · ' + nights(lo, hi) + ' days' : lo ? 'Pick an end date' : 'Pick a start date',
+      rClear: () => this.setState({ rs: null, re: null, rHov: null }),
+      rApply: () => { if (rs && re) this.setState({ rApplied: [rs, re], rOpen: false }); },
+      ...mk('r', rView, (v) => this.setState({ rView: v }), rMonthsOpen, (o) => this.setState({ rMonths: o })),
+    };
+  }
+}
+</script><script>/* Minimal stand-in for the design canvas runtime: {{ }} bindings, <sc-if>, <sc-for>, onClick handlers. */
+(function () {
+  class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; }
+    setState(patch) { this.__prev = this.state; this.state = Object.assign({}, this.state, typeof patch === 'function' ? patch(this.state) : patch); schedule(); }
+  }
+  const RE = /\{\{\s*([\w$.]+)\s*\}\}/g;
+  const ONE = /^\s*\{\{\s*([\w$.]+)\s*\}\}\s*$/;
+  const get = (scope, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope);
+  const fill = (str, scope) => str.replace(RE, (_, p) => { const v = get(scope, p); return v == null ? '' : String(v); });
+  let tpl, root, comp, queued = false;
+
+  function render(node, scope, out) {
+    if (node.nodeType === 3) { out.appendChild(document.createTextNode(fill(node.nodeValue, scope))); return; }
+    if (node.nodeType !== 1) return;
+    const tag = node.tagName.toLowerCase();
+    if (tag === 'sc-if') {
+      const m = ONE.exec(node.getAttribute('value') || '');
+      if (m && get(scope, m[1])) node.childNodes.forEach(c => render(c, scope, out));
+      return;
+    }
+    if (tag === 'sc-for') {
+      const m = ONE.exec(node.getAttribute('list') || ''); const as = node.getAttribute('as') || 'item';
+      const list = (m && get(scope, m[1])) || [];
+      list.forEach((item, i) => { const s = Object.assign({}, scope, { [as]: item, index: i }); node.childNodes.forEach(c => render(c, s, out)); });
+      return;
+    }
+    const el = document.createElementNS(node.namespaceURI, node.localName);
+    for (const a of node.attributes) {
+      const m = ONE.exec(a.value);
+      if (/^on[a-z]+$/i.test(a.name) && m) {
+        const fn = get(scope, m[1]);
+        if (typeof fn === 'function') { el.addEventListener(a.name.slice(2).toLowerCase(), e => fn(e)); el.setAttribute('data-on', m[1]); }
+        continue;
+      }
+      if (m) {
+        const v = get(scope, m[1]);
+        if (v === false || v == null) { if (/^aria-/.test(a.name)) el.setAttribute(a.name, 'false'); continue; }
+        el.setAttribute(a.name, v === true ? (/^aria-/.test(a.name) ? 'true' : '') : String(v));
+        continue;
+      }
+      el.setAttribute(a.name, fill(a.value, scope));
+    }
+    node.childNodes.forEach(c => render(c, scope, el));
+    const tag2 = el.localName;
+    if ((tag2 === 'textarea' || tag2 === 'select') && el.hasAttribute('value')) { const v = el.getAttribute('value'); if (tag2 === 'textarea') el.textContent = v; out.appendChild(el); el.value = v; return; }
+    out.appendChild(el);
+  }
+  function paint() {
+    queued = false;
+    const vals = comp.renderVals ? comp.renderVals() : {};
+    const frag = document.createDocumentFragment();
+    tpl.content.childNodes.forEach(c => render(c, vals, frag));
+    root.replaceChildren(frag); if (comp.componentDidUpdate && comp.__prev) { const p = comp.__prev; comp.__prev = null; comp.componentDidUpdate({}, p); }
+  }
+  function schedule() { if (!queued) { queued = true; requestAnimationFrame(() => { paint(); document.body.classList.add('settled'); }); } }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    tpl = document.getElementById('dc-template');
+    root = document.getElementById('dc-root');
+    const code = document.getElementById('dc-logic').textContent;
+    const Component = new Function('DCLogic', code + '\n;return Component;')(DCLogic);
+    comp = new Component({});
+    paint();
+    setTimeout(() => document.body.classList.add('settled'), 1500);
+    // Links to other canvas screens are not part of this export.
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href$=".dc.html"]');
+      if (a) { e.preventDefault(); const t = document.getElementById('dc-note'); if (t) { t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => (t.hidden = true), 2200); } }
+    });
+  });
+})();
+</script></body></html>
