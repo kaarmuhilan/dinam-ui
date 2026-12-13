@@ -1,4 +1,4 @@
-# @dinam/tokens
+# @kaarmuhilan/tokens
 
 Design token values live in `tokens.json`. Do not edit `src/tokens.css` by hand.
 Use Node 22 or later. This package has no dependencies.
@@ -6,8 +6,8 @@ Use Node 22 or later. This package has no dependencies.
 ## Changing a token
 
 1. Edit the relevant set in `tokens.json`, preserving its selector and declaration order.
-2. Run `npm run build -w @dinam/tokens` from the repository root.
-3. Run `npm run check -w @dinam/tokens`. Root `npm run typecheck` also checks the generated CSS.
+2. Run `npm run build -w @kaarmuhilan/tokens` from the repository root.
+3. Run `npm run check -w @kaarmuhilan/tokens`. Root `npm run typecheck` also checks the generated CSS.
 4. Review the generated CSS together with the JSON. Run the browser comparisons for visual changes.
 
 Define each colour once as six-digit hex in `palette`, then reference it as
@@ -24,10 +24,10 @@ Ordinary declarations in `props` are emitted before the variables, including
 
 The sets retain their original selectors and order: site dark/root, site light
 (with its inverted ink scale), admin RGB tokens, then admin design-file tokens.
-Consumers import `@dinam/tokens/tokens.css` before their application stylesheet.
+Consumers import `@kaarmuhilan/tokens/tokens.css` before their application stylesheet.
 The rules are outside CSS layers. Page-local overrides remain in the application.
 
-Tailwind consumers import `@dinam/tokens/tailwind-preset` and add it to `presets`.
+Tailwind consumers import `@kaarmuhilan/tokens/tailwind-preset` and add it to `presets`.
 The preset supplies colours, font-family stacks, `ds-*` radii and shadows.
 Animations, keyframes and site letter spacing stay in the application config.
 Font imports and dependencies remain in the web workspace.

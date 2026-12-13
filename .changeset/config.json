@@ -3,7 +3,7 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [],
-  "linked": [["@dinam/tokens", "@dinam/ui"]],
+  "linked": [["@kaarmuhilan/tokens", "@kaarmuhilan/ui"]],
   "access": "restricted",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, Chip, ConfirmDialogProvider, Dialog, Drawer, IconButton, ToastProvider, useConfirmDialog, useToast } from '@dinam/ui';
+import { Button, Chip, ConfirmDialogProvider, Dialog, Drawer, IconButton, ToastProvider, useConfirmDialog, useToast } from '@kaarmuhilan/ui';
 
 function Editor() {
   const [outer, setOuter] = useState(false);
