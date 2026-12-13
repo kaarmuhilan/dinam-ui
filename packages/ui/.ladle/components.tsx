@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { GlobalProvider } from '@ladle/react';
-import '@dinam/tokens/tokens.css';
+import '@kaarmuhilan/tokens/tokens.css';
 import './styles.css';
 import '../src/field/form-controls.css';
 import { ConfirmDialogProvider, ToastProvider } from '../src';

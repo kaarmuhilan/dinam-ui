@@ -5,7 +5,7 @@ _8 Dec 2026. Asked for by the owner: loading screens, page clicks and modals sho
 **See it:** design canvas, page Mobile. Every phone and tablet board (rows 1–17) has the motion below. Row 17 has the loading screens; tap one to see the page come in. The desktop boards are not animated, but the same rules apply to desktop.
 
 **Two repos:**
-- `dinam-ui` (`@dinam/ui` and `@dinam/tokens`): tokens, dialog, sheet, side panel, toast, button press, `Skeleton`. Section 4, steps 1 and 2. Publish a new version when done.
+- `dinam-ui` (`@kaarmuhilan/ui` and `@kaarmuhilan/tokens`): tokens, dialog, sheet, side panel, toast, button press, `Skeleton`. Section 4, steps 1 and 2. Publish a new version when done.
 - `studio-saas`: loading screens and page changes. Section 4, steps 3 to 5. Start after updating the packages.
 
 **Reference file:** `docs/mobile/references/schedule.html` shows the motion in a browser. Match how it feels. Don't copy its code.

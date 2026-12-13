@@ -1,9 +1,9 @@
-# @dinam/ui — TimePicker + date picker polish (target 0.3.0)
+# @kaarmuhilan/ui — TimePicker + date picker polish (target 0.3.0)
 
 Design boards: **DS5-DatePicker** and **DS16-TimePicker**. Open `time-picker.html` and `date-and-datetime-picker.html` for every state.
 
 ## 1. Current state
-`@dinam/ui@0.2.3` already exports `DatePicker`, `DateTimePicker`, `TimeInput`, `parseTime`, `clockTime` and `displayTime`. `DatePicker` and `DateTimePicker` match the DS5 API.
+`@kaarmuhilan/ui@0.2.3` already exports `DatePicker`, `DateTimePicker`, `TimeInput`, `parseTime`, `clockTime` and `displayTime`. `DatePicker` and `DateTimePicker` match the DS5 API.
 
 `TimeInput` is the gap:
 - no dropdown list
@@ -141,7 +141,7 @@ Fix only what differs.
 | T6 | DateTimePicker uses `TimeOptionGrid` for its desktop time column | existing DateTimePicker tests pass; clash note unchanged |
 | T7 | `TimeInput` → deprecated wrapper over `TimePicker` | old call sites still compile |
 | T8 | DatePicker visual audit fixes (§4) | side-by-side with DS5 board |
-| T9 | Changeset, publish `@dinam/ui@0.3.0` | package on registry |
+| T9 | Changeset, publish `@kaarmuhilan/ui@0.3.0` | package on registry |
 
 
 ### Order and commits

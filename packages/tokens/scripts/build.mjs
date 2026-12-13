@@ -44,7 +44,7 @@ async function build() {
     const vars = Object.entries(set.vars).map(([name, value]) => `  --${name}: ${valueFor(value, set.format, palette)};`);
     return `${set.selector} {\n${[...props, ...vars].join('\n')}\n}`;
   });
-  const css = '/* GENERATED from tokens.json — do not edit. Run npm run build -w @dinam/tokens. */\n\n' + rules.join('\n\n') + '\n';
+  const css = '/* GENERATED from tokens.json — do not edit. Run npm run build -w @kaarmuhilan/tokens. */\n\n' + rules.join('\n\n') + '\n';
 
   if (process.argv.includes('--check')) {
     const existing = await readFile(destination, 'utf8').catch(error => {
@@ -52,7 +52,7 @@ async function build() {
       throw error;
     });
     if (existing !== css) {
-      console.error('tokens.css differs from tokens.json. Run npm run build -w @dinam/tokens.');
+      console.error('tokens.css differs from tokens.json. Run npm run build -w @kaarmuhilan/tokens.');
       process.exitCode = 1;
     } else {
       console.log('tokens.css is up to date.');

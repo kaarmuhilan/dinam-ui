@@ -1,5 +1,5 @@
 {
-  "name": "@dinam/tokens",
+  "name": "@kaarmuhilan/tokens",
   "version": "0.2.3",
   "type": "module",
   "exports": {
@@ -23,11 +23,11 @@
     "*.css"
   ],
   "publishConfig": {
-    "registry": "https://gitlab.com/api/v4/projects/89822872/packages/npm/"
+    "registry": "https://npm.pkg.github.com/"
   },
   "repository": {
     "type": "git",
-    "url": "https://gitlab.com/muhil_kpk/dinam-ui.git",
+    "url": "https://github.com/kaarmuhilan/dinam-ui.git",
     "directory": "packages/tokens"
   },
   "license": "UNLICENSED"
